@@ -1,24 +1,139 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, BriefcaseBusiness, GraduationCap, Building2, Globe, Presentation, Code, CalendarDays, BookOpen, FileText, Target, MessageCircle, ShieldCheck } from "lucide-react";
-import campusImage from "@/assets/campus-welcome.png.asset.json";
+import {
+  ArrowRight,
+  BookOpenCheck,
+  Building2,
+  ClipboardCheck,
+  Compass,
+  FileSearch,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { AccountIntroduction } from "@/components/account-introduction";
-import { OpportunitySearch } from "@/components/opportunity-search";
 import { OpportunityCard } from "@/components/opportunity-card";
-import { demonstrationOpportunities, opportunityTypes } from "@/lib/opportunities";
+import { demonstrationOpportunities } from "@/lib/opportunities";
 import { publicHead } from "@/lib/public-metadata";
-export const Route = createFileRoute("/")({ head: () => publicHead("Know the process. Prepare with purpose.", "Institution-specific recruitment history, eligibility, and preparation for students."), component: Index });
-function Index() { return <>
-  <section className="welcome public-welcome" aria-labelledby="welcome-title">
-    <img className="welcome-image" src={campusImage.url} alt="An illustrative modern campus with leafy trees and a sunlit walkway" fetchPriority="high" />
-    <div className="shell-width welcome-content"><p className="welcome-eyebrow"><Sparkles size={14} />Firstlight</p><h1 id="welcome-title" className="welcome-title">Know the process.<br /><span>Prepare with purpose.</span></h1><p className="hero-description">Understand campus recruitment through institution-specific history, eligibility, selection stages, and preparation.</p><div className="hero-actions"><Button size="lg" asChild><Link to="/companies">Explore company history<ArrowRight /></Link></Button><AccountIntroduction /></div></div>
-    <span className="image-caption">Illustrative campus image</span>
-  </section>
-  <section className="search-band"><div className="shell-width"><OpportunitySearch /><p className="popular-searches">Popular directions: <Link to="/opportunities" search={{ type: "Internships" }}>Internships</Link><span>·</span><Link to="/opportunities" search={{ q: "software" }}>Software development</Link><span>·</span><Link to="/opportunities" search={{ location: "Remote" }}>Remote</Link></p></div></section>
-  <section className="content-band"><div className="shell-width"><div className="section-header"><div><p className="section-eyebrow">Organizations, with confidence</p><h2>Featured companies</h2></div><Button variant="link" asChild><Link to="/companies">View companies<ArrowRight /></Link></Button></div><div className="company-empty"><Building2 size={28} /><div><h3>Verified company profiles are on their way.</h3><p>No company partnerships are currently claimed. Profiles will appear after review.</p></div><ShieldCheck size={22} /></div></div></section>
-  <section className="content-band band-tinted"><div className="shell-width"><div className="section-header"><div><p className="section-eyebrow">Find your next chapter</p><h2>Latest opportunities</h2></div><Button variant="link" asChild><Link to="/opportunities" search={{}}>View all<ArrowRight /></Link></Button></div><p className="section-description">Educational demonstrations only — not real vacancies or open applications.</p><div className="opportunity-grid">{demonstrationOpportunities.map(item => <OpportunityCard key={item.id} opportunity={item} />)}</div></div></section>
-  <section className="content-band"><div className="shell-width"><div className="section-header"><div><p className="section-eyebrow">More than one way forward</p><h2>Explore by category</h2></div></div><div className="category-grid">{opportunityTypes.map((type, index) => { const Icon = [BriefcaseBusiness, GraduationCap, Building2, Globe, Presentation, Code, CalendarDays, BookOpen][index] ?? BriefcaseBusiness; return <Link key={type} className="category-link" to="/opportunities" search={{ type }}><Icon size={23} /><span>{type}</span><ArrowRight size={16} /></Link>; })}</div></div></section>
-  <section className="content-band band-tinted"><div className="shell-width"><div className="section-header"><div><p className="section-eyebrow">A clearer path ahead</p><h2>How it works</h2></div></div><div className="steps-grid">{[{ title: "Discover your direction", text: "Explore opportunities that align with your interests and skills." }, { title: "Prepare with purpose", text: "Build your skills and strengthen your career preparation." }, { title: "Take the next step", text: "Use verified application information when real listings are available." }].map((step, index) => <div className="step" key={step.title}><span className="step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></div></section>
-  <section className="content-band"><div className="shell-width"><div className="section-header"><div><p className="section-eyebrow"><Sparkles size={14} />A little guidance. A lot of possibility.</p><h2>Meet your future career toolkit</h2></div><span className="type-badge">Coming in a later phase</span></div><p className="section-description">AI career tools are not available yet. Suggestions will be identified as AI-generated and will never guarantee selection.</p><div className="tool-grid">{[{ icon: FileText, title: "Resume analyzer", text: "Structured feedback on your resume and areas to improve." }, { icon: Target, title: "Skill gap analyzer", text: "Understand the skills to develop for your chosen direction." }, { icon: MessageCircle, title: "CareerMate AI", text: "Guidance for career planning, preparation, and development." }].map(tool => <div className="tool-preview" key={tool.title}><tool.icon size={25} /><h3>{tool.title}</h3><p>{tool.text}</p></div>)}</div></div></section>
-  <section className="preparation-band"><div className="shell-width preparation-inner"><div><p className="section-eyebrow">Confidence begins with preparation</p><h2>Ready for the conversation<br />that comes next.</h2><p>Aptitude, programming, technical, and HR interview preparation.</p></div><div className="preparation-aside"><BookOpen size={42} strokeWidth={1.4} /><span className="type-badge">Interview preparation · coming later</span></div></div></section>
-</>; }
+
+export const Route = createFileRoute("/")({
+  head: () =>
+    publicHead(
+      "Know the process. Prepare with purpose.",
+      "Explore institution-specific recruitment history, eligibility, selection stages, and preparation for students.",
+    ),
+  component: Index,
+});
+
+function Index() {
+  return (
+    <>
+      <section className="firstlight-hero" aria-labelledby="welcome-title">
+        <div className="shell-width firstlight-hero-inner">
+          <p className="welcome-eyebrow"><Sparkles size={14} /> Campus placement intelligence</p>
+          <h1 id="welcome-title" className="text-display">
+            Know the process.<br />
+            <span className="serif-accent">Prepare with purpose.</span>
+          </h1>
+          <p className="hero-description">
+            Understand how campus recruitment works at your institution: the companies that visited,
+            the roles they offered, the criteria they used, and the stages students prepared for.
+          </p>
+          <div className="hero-actions">
+            <Button size="lg" asChild><Link to="/companies">Explore company history<ArrowRight /></Link></Button>
+            <Button size="lg" variant="outline" asChild><Link to="/opportunities" search={{}}>Browse opportunities</Link></Button>
+          </div>
+          <p className="hero-note"><ShieldCheck size={16} /> No verified institutional records are published yet.</p>
+        </div>
+      </section>
+
+      <section className="content-band" aria-labelledby="how-title">
+        <div className="shell-width">
+          <div className="section-header">
+            <div><p className="section-eyebrow">A clearer path</p><h2 id="how-title">Recruitment context, in one place</h2></div>
+            <p className="section-description">Firstlight brings historical records and preparation together so students can make their next step with context.</p>
+          </div>
+          <div className="steps-grid">
+            {[
+              { icon: Building2, title: "Explore campus history", text: "See which companies visited and what roles were recorded for each academic year." },
+              { icon: FileSearch, title: "Understand the process", text: "Review eligibility criteria and selection stages when verified drive records become available." },
+              { icon: ClipboardCheck, title: "Prepare with purpose", text: "Connect preparation to approved rounds and student experiences, not generic claims." },
+            ].map((step, index) => (
+              <article className="step" key={step.title}>
+                <span className="step-number">0{index + 1}</span>
+                <step.icon size={22} aria-hidden="true" />
+                <h3>{step.title}</h3><p>{step.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="content-band band-tinted" aria-labelledby="companies-title">
+        <div className="shell-width">
+          <div className="section-header">
+            <div><p className="section-eyebrow">Institution-specific intelligence</p><h2 id="companies-title">Company visits, roles, and eligibility</h2></div>
+            <Button variant="link" asChild><Link to="/companies">Company directory<ArrowRight /></Link></Button>
+          </div>
+          <div className="company-empty">
+            <Building2 size={28} aria-hidden="true" />
+            <div><h3>No verified company records yet</h3><p>Company profiles and historical drives will appear after the institution supplies and approves their sources.</p></div>
+            <ShieldCheck size={22} aria-hidden="true" />
+          </div>
+        </div>
+      </section>
+
+      <section className="content-band" aria-labelledby="insights-title">
+        <div className="shell-width">
+          <div className="section-header">
+            <div><p className="section-eyebrow">Evidence before numbers</p><h2 id="insights-title">Placement insights with clear sources</h2></div>
+            <a className="text-link" href="/placement-insights">Explore insights<ArrowRight size={16} /></a>
+          </div>
+          <div className="insight-preview">
+            <Badge variant="outline">No verified records</Badge>
+            <p>There are no approved institutional records to summarize. Firstlight will show a metric only when its source, period, and definition are available.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="content-band band-tinted" aria-labelledby="experience-title">
+        <div className="shell-width editorial-preview">
+          <div><p className="section-eyebrow">Senior knowledge, responsibly shared</p><h2 id="experience-title">Learn from approved experiences</h2><p>Individual accounts can help students prepare, but each experience is moderated and does not guarantee a future process will be the same.</p></div>
+          <div className="preview-aside"><BookOpenCheck size={34} aria-hidden="true" /><a href="/interview-experiences">Browse interview experiences<ArrowRight size={16} /></a><p>No approved experiences are available yet.</p></div>
+        </div>
+      </section>
+
+      <section className="content-band" aria-labelledby="prep-title">
+        <div className="shell-width editorial-preview">
+          <div><p className="section-eyebrow">Preparation grounded in evidence</p><h2 id="prep-title">A checklist connected to the real process</h2><p>Preparation guides will point to approved selection stages and experiences so students can see why each topic is recommended.</p></div>
+          <div className="preview-aside"><ClipboardCheck size={34} aria-hidden="true" /><a href="/preparation">Visit the preparation hub<ArrowRight size={16} /></a><p>Preparation content will be added with approved source records.</p></div>
+        </div>
+      </section>
+
+      <section className="content-band band-tinted" aria-labelledby="opportunities-title">
+        <div className="shell-width">
+          <div className="section-header">
+            <div><p className="section-eyebrow">Current opportunities</p><h2 id="opportunities-title">Only approved listings can invite applications</h2></div>
+            <Button variant="link" asChild><Link to="/opportunities" search={{}}>Browse listings<ArrowRight /></Link></Button>
+          </div>
+          <div className="demo-notice"><Badge variant="sample">Demonstration</Badge><p>These are educational examples only. They are not real vacancies, have no application links, and do not accept applications.</p></div>
+          <div className="opportunity-grid">{demonstrationOpportunities.map((item) => <OpportunityCard key={item.id} opportunity={item} />)}</div>
+        </div>
+      </section>
+
+      <section className="content-band trust-band" aria-labelledby="trust-title">
+        <div className="shell-width trust-inner">
+          <ShieldCheck size={28} aria-hidden="true" />
+          <div><p className="section-eyebrow">Trust and provenance</p><h2 id="trust-title">Know what is verified, pending, or a sample</h2><p>Historical eligibility is shown with its year. Unknown values stay unknown. Recruiter submissions require placement administrator review before publication.</p></div>
+          <a href="/about">How Firstlight works<ArrowRight size={16} /></a>
+        </div>
+      </section>
+
+      <section className="preparation-band" aria-labelledby="contribute-title">
+        <div className="shell-width preparation-inner">
+          <div><p className="section-eyebrow">For students and contributors</p><h2 id="contribute-title">Build a clearer picture of campus recruitment.</h2><p>Browse the public examples now. Secure submissions and moderation will open when the institution configures the required services.</p></div>
+          <div className="preparation-aside"><Compass size={38} strokeWidth={1.4} /><a href="/interview-experiences">Explore the experience library<ArrowRight size={16} /></a></div>
+        </div>
+      </section>
+    </>
+  );
+}
