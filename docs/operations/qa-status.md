@@ -28,6 +28,7 @@
 - Package and TypeScript config JSON parsed successfully, and `node --check eslint.config.js` passed. These syntax checks do not replace lint, typecheck, formatting, tests, or build.
 - The lint config now ignores only the generated route tree and nested reference app; Prettier ignores the generated tree, nested reference, managed metadata, dependencies, and the protected user PRD.
 - Phase 5 removed the inspected tracked nested npm install log. No dead product source, shared UI primitive, asset, or package was removed without a runtime and lockfile check.
+- Phase 7 source review found browser storage only for theme preference, kept sample/verified and unknown/null boundaries intact, confirmed Start server-function CSRF middleware remains present, and found no tracked environment file or common credential-signature path in Git history. These are source reviews, not backend authorization tests; see the audit for the chart-style and error-capture follow-ups.
 
 ## Worktree and next action
 

@@ -69,6 +69,16 @@ The active root contains no unimplemented AI product claims or integrations to r
 - The about page imports a tracked Lovable asset descriptor that points to a Lovable asset URL; it is not a local image. The file is retained because the app uses it and Lovable manages the asset integration.
 - No root build output, cache, coverage, test-result, or local environment file remains tracked in the reviewed paths. The nested app remains preserved because of its managed project metadata.
 
+## Phase 7 security and trust review
+
+- The only production `localStorage` use found is the appearance preference (with a legacy theme-key migration). No `sessionStorage`, cookie-based user state, resume storage, or business-record persistence is present.
+- No environment file is tracked. A history search for common OpenAI/GitHub/AWS credential signatures returned no path matches; no credential values were printed. This pattern search does not prove the complete absence of secrets in every possible format.
+- Opportunity fixtures remain isolated and `status: "sample"`; lifecycle/application guards require published + verified + valid official URL + non-expired deadline. Eligibility treats missing inputs as unknown. Outcome metrics require matching drive/role/comparison key and preserve nulls.
+- Start's server-function CSRF middleware remains installed. No active auth/provider middleware is configured. Server failure responses render a generic page; diagnostics are logged server-side.
+- No external application links or `target="_blank"` anchors exist in active route content. The external links found are Google Fonts preconnect/style URLs, with anonymous cross-origin on the font host. The about route uses the tracked Lovable asset descriptor.
+- The shared chart primitive uses `dangerouslySetInnerHTML` to emit style declarations from its `ChartConfig`. Current routes do not render live/configurable charts and no untrusted data reaches it; validate/escape chart keys and values before connecting external chart configuration or rendering user-controlled values.
+- Error capture retains the previously recorded request-concurrency risk. No backend, auth, CSRF, schema, or product behavior was changed in this review.
+
 ## High-priority risks and next actions
 
 1. **Blocker — nested managed project:** owner must disconnect/remove the nested Lovable project through its supported workflow or explicitly retain it as a separate workspace. Do not delete the tree before resolution.
