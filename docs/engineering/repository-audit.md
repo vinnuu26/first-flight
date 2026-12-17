@@ -60,6 +60,15 @@ The nested copy also contains tracked `.lovable/project.json`, `.lovable/reviews
 
 The active root contains no unimplemented AI product claims or integrations to remove. No AI-related package, client, route, prompt, feature card, or environment variable was found. Lovable gateway instructions and Bun's package-name allowlist remain as managed platform configuration. The nested reference includes unapproved feature ideas, but the tree is preserved under the nested Lovable metadata blocker; it is not treated as part of the active app. No feature/source changes were warranted in this phase.
 
+## Phase 5 deletion report
+
+- Removed `pocket-glow-navigation-main/install-log.txt` after inspection confirmed it was an npm install command log with machine-local paths; a credential-pattern scan detected no token/password/secret/authorization values. It is not Lovable metadata or source content.
+- The root tracked Vite/Vitest result cache was removed in Phase 1. Ignore checks confirm `node_modules`, `.env.local`, and `dist` paths are covered by the existing root ignore file.
+- No route, product component, shadcn primitive, image, or font was removed. Shared UI primitives are generator/template content; their absence from current page imports alone is insufficient evidence for deletion.
+- `@hookform/resolvers`, `date-fns`, and `vite-tsconfig-paths` had no direct source/config import match in this scan. No package was removed: plugin, generator, peer, and lockfile implications cannot be checked without the installed Bun toolchain. The root `bun.lock` remains authoritative.
+- The about page imports a tracked Lovable asset descriptor that points to a Lovable asset URL; it is not a local image. The file is retained because the app uses it and Lovable manages the asset integration.
+- No root build output, cache, coverage, test-result, or local environment file remains tracked in the reviewed paths. The nested app remains preserved because of its managed project metadata.
+
 ## High-priority risks and next actions
 
 1. **Blocker — nested managed project:** owner must disconnect/remove the nested Lovable project through its supported workflow or explicitly retain it as a separate workspace. Do not delete the tree before resolution.

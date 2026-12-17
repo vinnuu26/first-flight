@@ -27,6 +27,7 @@
 - `.lovable/`, schema/migration files, and generated route tree were not changed.
 - Package and TypeScript config JSON parsed successfully, and `node --check eslint.config.js` passed. These syntax checks do not replace lint, typecheck, formatting, tests, or build.
 - The lint config now ignores only the generated route tree and nested reference app; Prettier ignores the generated tree, nested reference, managed metadata, dependencies, and the protected user PRD.
+- Phase 5 removed the inspected tracked nested npm install log. No dead product source, shared UI primitive, asset, or package was removed without a runtime and lockfile check.
 
 ## Worktree and next action
 
