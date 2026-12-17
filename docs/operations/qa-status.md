@@ -12,6 +12,7 @@
 | `npm.cmd run format:check` | Blocked | Non-writing Prettier check is now defined, but `prettier` is not available. |
 | `npm.cmd run test` | Blocked | Script starts, but `vitest` is not available in the local install. |
 | `npm.cmd run build` | Blocked | Script starts, but `vite` is not available in the local install. |
+| TanStack route generation | Blocked | The checked-in generated tree still registers only `/`, `/about`, `/companies`, `/contact`, and opportunity routes. New source route files are not registered yet. The plugin could not be run; do not hand-edit `src/routeTree.gen.ts`. |
 | TypeScript check | Blocked | `tsc` is not available. No TypeScript result is claimed. |
 | Dev server / route smoke test | Blocked | Vite is unavailable; file-based routes have not been rendered in this environment. The router plugin must regenerate `src/routeTree.gen.ts`; it was not hand-edited. |
 | Browser checks at 390/768/1440px, light/dark | Not performed | The app could not be started, so no screenshot, overflow, keyboard, or console result is claimed. |
@@ -29,6 +30,8 @@
 - The lint config now ignores only the generated route tree and nested reference app; Prettier ignores the generated tree, nested reference, managed metadata, dependencies, and the protected user PRD.
 - Phase 5 removed the inspected tracked nested npm install log. No dead product source, shared UI primitive, asset, or package was removed without a runtime and lockfile check.
 - Phase 7 source review found browser storage only for theme preference, kept sample/verified and unknown/null boundaries intact, confirmed Start server-function CSRF middleware remains present, and found no tracked environment file or common credential-signature path in Git history. These are source reviews, not backend authorization tests; see the audit for the chart-style and error-capture follow-ups.
+- Phase 8 expands route-match coverage for all page routes currently in the generated tree, including a parameterized opportunity detail. It does not cover the newer routes until the TanStack plugin regenerates the route tree. Vitest remains unexecuted.
+- No CI configuration is present in the repository. No new CI provider was added.
 
 ## Worktree and next action
 
