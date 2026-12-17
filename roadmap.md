@@ -62,3 +62,10 @@ Phase 9 commit: `e695f1a`.
 Phase 10 commit: `3565ec7`.
 Phase 11 commit: `7ddfabb`.
 Phase 12 commit: pending.
+
+## Engineering quality follow-up
+
+| Phase | Scope | Status |
+|---|---|---|
+| 0 | Live repository audit and preservation baseline | Complete; see `docs/engineering/repository-audit.md`; lint/test/build blocked by missing local tools |
+| 1 | Canonical app consolidation and package-manager contract | Blocked: nested tree contains tracked Lovable project metadata; owner disposition required before removal |

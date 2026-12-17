@@ -1,0 +1,70 @@
+# Repository audit
+
+**Audit date:** 2026-12-17  
+**Scope:** Live checkout at the Git root; no source files changed during Phase 0.
+
+## Baseline and preservation
+
+- `git rev-parse --show-toplevel`: `C:/FIRST FLIGHT/CAMPUS-CAREER-CONNECT-`.
+- Branch: `main`, tracking `origin/main` (`https://github.com/vinnuu26/first-flight.git`); HEAD at audit start: `424839c`.
+- Initial status: only `?? FIRSTLIGHT_PRD.md`. This user-supplied, untracked file is protected and excluded from cleanup commits.
+- Initial staged and unstaged diffs were empty.
+- Root `AGENTS.md` applies. Its Lovable-managed block and the root `.lovable/` files are managed and untouched. No additional root AGENTS file was found.
+- No secrets were printed or copied. Secret scan remains a required review before release; this audit did not inspect Git object history for secret values.
+
+## Canonical root and stack
+
+The actual Git root, root `package.json`, `vite.config.ts`, `src/router.tsx`, `src/start.ts`, `src/server.ts`, generated `src/routeTree.gen.ts`, and root README all identify the repository root as the active app. The root manifest confirms React 19, TanStack Start/Router, TypeScript, Vite 8, Tailwind CSS v4, shadcn/Radix, TanStack Query, Recharts, Zod, and Vitest. The Lovable TanStack/Vite config is a declared development dependency and part of the configured build path.
+
+There is no tracked deployment manifest or CI workflow in the checkout. Deployment target therefore cannot be independently confirmed from repository configuration.
+
+## Package manager and baseline checks
+
+- Root has one tracked lockfile: `bun.lock`; `bunfig.toml` is present. This is evidence of a Bun contract, but `bun` is not installed in the current environment.
+- Root README currently instructs `npm install`; root has no `package-lock.json`. This documentation conflicts with the tracked Bun lockfile.
+- Nested `pocket-glow-navigation-main/` has both `bun.lock` and `package-lock.json`; these do not govern the root app.
+- Runtime available: Node `v24.14.0`, npm `11.9.0`; no Bun executable.
+- `npm.cmd run lint`, `npm.cmd run test`, and `npm.cmd run build` each fail to start because `eslint`, `vitest`, and `vite` are unavailable. The corresponding `node_modules/.bin` commands do not exist. A frozen Bun install/typecheck could not be attempted because Bun is unavailable. No baseline validation pass is claimed.
+- No source changes were made before recording this baseline.
+
+## Duplicate application review
+
+`pocket-glow-navigation-main/` is nested under the Git root and is not a second Git repository. The root app already contains the current company, drive, insights, experiences, preparation, domain, and safety work. The nested copy is older and includes login/register placeholders and a separate interview-prep page; those are not migrated because they do not provide a configured backend capability.
+
+The nested copy also contains tracked `.lovable/project.json`, `.lovable/reviews/phase-1.md`, and `.lovable/reviews/revamp.md`, plus `.kiro/steering/firstlight-identity.md` and `project-rules.md`. Its Lovable project metadata has the same template revision as the root, but it remains managed metadata in a separately tracked nested project tree. Under the supplied safety rule, the duplicate tree must not be deleted until the owner disconnects/resolves that nested Lovable project. Phase 1 consolidation is blocked on that owner action.
+
+| Nested content | Root equivalent / use | Decision |
+|---|---|---|
+| Login/register placeholders and `interview-prep` route | Root uses explicit backend-blocked dashboard/recruiter/admin boundaries and preparation route | Do not port: would imply unsupported product behavior |
+| Older company/opportunity pages and shared shell | Root has newer Firstlight shell and richer route set | Keep root implementation |
+| Home feature components and homepage tests | Root homepage already implements the current product entry point | No port without a demonstrated missing behavior |
+| Shared UI primitives and basic utilities | Root contains equivalent primitives and utilities | No duplicate port |
+| `.lovable/` project/reviews | No safe source-code equivalent; managed project metadata | Preserve; owner resolution required before deleting nested tree |
+| `.kiro/steering/` identity/rules | Root `AGENTS.md`, product docs, and brand module carry active rules/identity | Preserve nested copy until tree disposition is approved; no metadata rewrite |
+| `bun.lock`, `package-lock.json`, `install-log.txt` | Root has `bun.lock`; no npm lock | Nested locks/log are isolated with the blocked duplicate tree |
+
+## Artifact and repository hygiene findings
+
+- `node_modules/.vite/vitest/.../results.json` is tracked even though root `.gitignore` ignores `node_modules`. This is a committed generated test cache and should be removed from tracking in the focused repository cleanup phase; no cache directories are otherwise shown as tracked by `git ls-files`.
+- No tracked root `dist`, `.output`, `.vinxi`, coverage, or test-results artifacts were found in the targeted path scan.
+- Root is already on `main` and connected to Lovable. Preserve published history; do not amend, rebase, squash, force-push, or reset.
+
+## AI/product-scope search
+
+- No active root route, component, model client, API, prompt, or AI dependency reference was found by the source/docs search, excluding the protected user-supplied PRD and generated route tree.
+- Root `AGENTS.md` references Lovable's managed AI gateway, and `bunfig.toml` lists optional Lovable package names in its release-age allowlist. These are platform instructions/configuration, not Firstlight product features; preserve them.
+- The nested marketing copy and roadmap contain unimplemented CareerMate, resume-analysis, or skill-gap-analysis ideas. The nested tree cannot yet be removed because it contains managed Lovable project metadata. No such feature claims were found in the active root app.
+- `src/lib/lovable-error-reporting.ts` is connected to the active TanStack/Lovable error path. It is error telemetry, not a model integration; preserve unless the current plugin contract proves it unnecessary.
+
+## High-priority risks and next actions
+
+1. **Blocker — nested managed project:** owner must disconnect/remove the nested Lovable project through its supported workflow or explicitly retain it as a separate workspace. Do not delete the tree before resolution.
+2. **Blocker — toolchain:** install/use Bun from the root lockfile in an environment with the required package access; then run lint, tests, typecheck (if added), and production build.
+3. **High — package instructions:** README says npm despite the root Bun lock. Align instructions with the selected package manager after validating the locked install.
+4. **High — generated cache tracked:** remove the tracked `node_modules/.vite` test result and verify ignore rules prevent recurrence.
+5. **Product/data blockers:** backend/auth provider, institutional identity/data, private storage, and moderation/admin authorization remain unconfigured as described in existing blocker docs.
+6. **AI residue:** no root feature cleanup is currently evidenced; preserve managed Lovable references. Remove nested unapproved marketing only after the nested project disposition is safe.
+
+## Evidence and commands
+
+Evidence gathered from `git rev-parse`, `git status`, `git branch`, `git remote`, `git log`, `git diff --stat`, `git diff --cached --stat`, `git ls-files`, root/nested manifests and lockfiles, `vite.config.ts`, route files, `AGENTS.md`, root and nested `.lovable/project.json`, and targeted `rg` searches. Baseline commands: `npm.cmd run lint`, `npm.cmd run test`, `npm.cmd run build`; all unavailable as detailed above. `git diff --check` is required at commit boundaries.
