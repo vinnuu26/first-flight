@@ -13,7 +13,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 | 4 | Company directory and historical company intelligence | Search/filter UI implemented; verified company/drive content awaits approved institutional records |
 | 5 | Eligibility matching and recruitment process explorer | Read-only missing-data explorer implemented; live matching requires approved drive criteria and trusted student profiles |
 | 6 | Transparent placement insights | Validated URL filters and definitions implemented; metrics/charts await approved aggregate data |
-| 7 | Moderated interview experiences and preparation hub | Pending; moderation/persistence requires backend |
+| 7 | Moderated interview experiences and preparation hub | Safe read-only subset committed; phase blocked until backend/auth enables submissions, moderation, reports, and private progress |
 | 8 | Verified opportunities and recruiter review | Pending; verification/persistence requires backend |
 | 9 | Authentication and student profiles | Blocked until backend/auth provider and configuration are approved |
 | 10 | Admin verification, moderation, and audit trail | Blocked until backend and server-side authorization are configured |
@@ -33,6 +33,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 - Phase 3 commit: `5ada525` (`feat(data): define Firstlight domain models and trusted data contracts`).
 - Phase 4 commit: `26288f7` (`feat(company): add institution-aware company directory and intelligence profiles`).
 - Phase 5 commit: `97fff52` (`feat(placement): add eligibility matching and recruitment process explorer`).
+- Phase 6 commit: `8d04fb6` (`feat(analytics): add transparent campus placement insights dashboard`).
 
 ## Blockers and owner inputs
 
@@ -48,4 +49,5 @@ Phase 2 commit: `8838802`.
 Phase 3 commit: `5ada525`.
 Phase 4 commit: `26288f7`.
 Phase 5 commit: `97fff52`.
-Phase 6 commit: pending.
+Phase 6 commit: `8d04fb6`.
+Phase 7 commit: pending.
