@@ -69,3 +69,4 @@ Phase 12 commit: pending.
 |---|---|---|
 | 0 | Live repository audit and preservation baseline | Complete; see `docs/engineering/repository-audit.md`; lint/test/build blocked by missing local tools |
 | 1 | Canonical app consolidation and package-manager contract | Partial: root package instructions aligned to Bun and tracked Vite cache removed; nested app consolidation blocked by its tracked Lovable project metadata; see audit |
+| 2 | Remove unimplemented AI feature residue | Active root audit complete; no unimplemented AI feature found. Nested copy preserved because its separate Lovable project metadata blocks consolidation |

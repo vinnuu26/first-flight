@@ -56,6 +56,10 @@ The nested copy also contains tracked `.lovable/project.json`, `.lovable/reviews
 - The nested marketing copy and roadmap contain unimplemented CareerMate, resume-analysis, or skill-gap-analysis ideas. The nested tree cannot yet be removed because it contains managed Lovable project metadata. No such feature claims were found in the active root app.
 - `src/lib/lovable-error-reporting.ts` is connected to the active TanStack/Lovable error path. It is error telemetry, not a model integration; preserve unless the current plugin contract proves it unnecessary.
 
+## Phase 2 disposition
+
+The active root contains no unimplemented AI product claims or integrations to remove. No AI-related package, client, route, prompt, feature card, or environment variable was found. Lovable gateway instructions and Bun's package-name allowlist remain as managed platform configuration. The nested reference includes unapproved feature ideas, but the tree is preserved under the nested Lovable metadata blocker; it is not treated as part of the active app. No feature/source changes were warranted in this phase.
+
 ## High-priority risks and next actions
 
 1. **Blocker — nested managed project:** owner must disconnect/remove the nested Lovable project through its supported workflow or explicitly retain it as a separate workspace. Do not delete the tree before resolution.
