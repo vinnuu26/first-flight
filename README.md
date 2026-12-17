@@ -38,4 +38,5 @@ Opportunity examples in `src/lib/sample-data/` are fictional demonstrations. Nev
 - [Admin workflow blocker](docs/operations/admin-workflow.md)
 - [Unresolved owner decisions](docs/operations/owner-decisions.md)
 - [Pilot readiness](docs/operations/pilot-readiness.md)
+- [Repository handover](docs/operations/repository-handover.md)
 - [Roadmap](roadmap.md)
