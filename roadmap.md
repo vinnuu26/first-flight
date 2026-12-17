@@ -15,7 +15,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 | 6 | Transparent placement insights | Validated URL filters and definitions implemented; metrics/charts await approved aggregate data |
 | 7 | Moderated interview experiences and preparation hub | Safe read-only subset committed; phase blocked until backend/auth enables submissions, moderation, reports, and private progress |
 | 8 | Verified opportunities and recruiter review | Lifecycle, expiry, and application guards implemented; recruiter/admin review and live listings blocked until backend is configured |
-| 9 | Authentication and student profiles | Blocked until backend/auth provider and configuration are approved |
+| 9 | Authentication and student profiles | Blocked; provider, institution policies, and test accounts required (`AUTH_SETUP_BLOCKER.md`) |
 | 10 | Admin verification, moderation, and audit trail | Blocked until backend and server-side authorization are configured |
 | 11 | Integration, accessibility, security, and release QA | Pending; browser automation and local toolchain availability to be checked |
 | 12 | Setup, operations, and pilot handover documentation | Pending |
@@ -35,6 +35,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 - Phase 5 commit: `97fff52` (`feat(placement): add eligibility matching and recruitment process explorer`).
 - Phase 6 commit: `8d04fb6` (`feat(analytics): add transparent campus placement insights dashboard`).
 - Phase 7 commit: `9907c9f` (`chore(preparation): add read-only experience filters and document backend blocker`).
+- Phase 8 commit: `c373f5e` (`chore(opportunities): guard publication and application access`).
 
 ## Blockers and owner inputs
 
@@ -52,4 +53,5 @@ Phase 4 commit: `26288f7`.
 Phase 5 commit: `97fff52`.
 Phase 6 commit: `8d04fb6`.
 Phase 7 commit: `9907c9f`.
-Phase 8 commit: pending.
+Phase 8 commit: `c373f5e`.
+Phase 9 commit: pending.
