@@ -21,7 +21,7 @@ There is no tracked deployment manifest or CI workflow in the checkout. Deployme
 ## Package manager and baseline checks
 
 - Root has one tracked lockfile: `bun.lock`; `bunfig.toml` is present. This is evidence of a Bun contract, but `bun` is not installed in the current environment.
-- Root README currently instructs `npm install`; root has no `package-lock.json`. This documentation conflicts with the tracked Bun lockfile.
+- Root README initially instructed npm despite the tracked Bun lockfile. Phase 1 aligns setup/scripts to Bun; the current machine still lacks Bun to execute the locked install.
 - Nested `pocket-glow-navigation-main/` has both `bun.lock` and `package-lock.json`; these do not govern the root app.
 - Runtime available: Node `v24.14.0`, npm `11.9.0`; no Bun executable.
 - `npm.cmd run lint`, `npm.cmd run test`, and `npm.cmd run build` each fail to start because `eslint`, `vitest`, and `vite` are unavailable. The corresponding `node_modules/.bin` commands do not exist. A frozen Bun install/typecheck could not be attempted because Bun is unavailable. No baseline validation pass is claimed.
@@ -45,7 +45,7 @@ The nested copy also contains tracked `.lovable/project.json`, `.lovable/reviews
 
 ## Artifact and repository hygiene findings
 
-- `node_modules/.vite/vitest/.../results.json` is tracked even though root `.gitignore` ignores `node_modules`. This is a committed generated test cache and should be removed from tracking in the focused repository cleanup phase; no cache directories are otherwise shown as tracked by `git ls-files`.
+- `node_modules/.vite/vitest/.../results.json` was tracked even though root `.gitignore` ignores `node_modules`. Phase 1 removes this committed generated cache; no other cache directories were found in the targeted tracked path scan.
 - No tracked root `dist`, `.output`, `.vinxi`, coverage, or test-results artifacts were found in the targeted path scan.
 - Root is already on `main` and connected to Lovable. Preserve published history; do not amend, rebase, squash, force-push, or reset.
 

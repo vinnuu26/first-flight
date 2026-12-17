@@ -15,11 +15,11 @@ The active app is currently a **read-only frontend with clearly labelled educati
 
 ## Local setup
 
-Use Node.js and the package manager available to your environment. From the repository root:
+Use Node.js and Bun, which is the package manager recorded by the root `bun.lock`. From the repository root:
 
 ```sh
-npm install
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
 The `dev` script starts Vite. The TanStack router plugin discovers route files and generates `src/routeTree.gen.ts`; do not edit that generated file by hand.
@@ -28,12 +28,12 @@ The `dev` script starts Vite. The TanStack router plugin discovers route files a
 
 | Script | Purpose |
 |---|---|
-| `npm run dev` | Start the local development server |
-| `npm run lint` | Run ESLint |
-| `npm run test` | Run Vitest once |
-| `npm run test:watch` | Run Vitest in watch mode |
-| `npm run build` | Build the production app |
-| `npm run preview` | Preview the production build |
+| `bun run dev` | Start the local development server |
+| `bun run lint` | Run ESLint |
+| `bun run test` | Run Vitest once |
+| `bun run test:watch` | Run Vitest in watch mode |
+| `bun run build` | Build the production app |
+| `bun run preview` | Preview the production build |
 
 Run these commands from this root directory. The current checkout’s QA state is documented in `QA_STATUS.md`.
 
