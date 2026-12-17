@@ -4,7 +4,7 @@ import { demonstrationOpportunities, filterOpportunities, opportunityTypes, vali
 describe("Public opportunities", () => {
   it("keeps every sample labeled as demonstration rather than verified information", () => {
     expect(demonstrationOpportunities.length).toBeGreaterThan(0);
-    expect(demonstrationOpportunities.every(item => item.demonstration && !item.verified)).toBe(true);
+    expect(demonstrationOpportunities.every(item => item.demonstration && item.status === "sample")).toBe(true);
   });
   it("supports all eight specified opportunity categories", () => {
     expect([...opportunityTypes]).toEqual(["Full-time jobs", "Internships", "Campus placements", "Off-campus placements", "Workshops", "Hackathons", "Career events", "Training programs"]);

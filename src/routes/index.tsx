@@ -12,7 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { OpportunityCard } from "@/components/opportunity-card";
-import { demonstrationOpportunities } from "@/lib/opportunities";
+import { sampleOpportunityRepository } from "@/lib/opportunities";
 import { publicHead } from "@/lib/public-metadata";
 
 export const Route = createFileRoute("/")({
@@ -116,7 +116,7 @@ function Index() {
             <Button variant="link" asChild><Link to="/opportunities" search={{}}>Browse listings<ArrowRight /></Link></Button>
           </div>
           <div className="demo-notice"><Badge variant="sample">Demonstration</Badge><p>These are educational examples only. They are not real vacancies, have no application links, and do not accept applications.</p></div>
-          <div className="opportunity-grid">{demonstrationOpportunities.map((item) => <OpportunityCard key={item.id} opportunity={item} />)}</div>
+          <div className="opportunity-grid">{sampleOpportunityRepository.list().map((item) => <OpportunityCard key={item.id} opportunity={item} />)}</div>
         </div>
       </section>
 

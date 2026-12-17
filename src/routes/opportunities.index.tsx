@@ -3,12 +3,12 @@ import { SearchX, SlidersHorizontal } from "lucide-react";
 import { OpportunitySearch } from "@/components/opportunity-search";
 import { OpportunityCard } from "@/components/opportunity-card";
 import { Button } from "@/components/ui/button";
-import { demonstrationOpportunities, filterOpportunities, opportunityTypes, validateOpportunitySearch } from "@/lib/opportunities";
+import { opportunityTypes, sampleOpportunityRepository, validateOpportunitySearch } from "@/lib/opportunities";
 import { publicHead } from "@/lib/public-metadata";
 export const Route = createFileRoute("/opportunities/")({ validateSearch: validateOpportunitySearch, head: () => publicHead("Explore Opportunities", "Explore student career opportunities by role, skills, type, and location. Current listings are clearly labeled educational demonstrations."), component: Opportunities });
 function Opportunities() {
   const search = Route.useSearch();
-  const results = filterOpportunities(demonstrationOpportunities, search);
+  const results = sampleOpportunityRepository.list(search);
   return <div className="shell-width page-content">
     <div className="page-heading"><p className="section-eyebrow">Your next step</p><h1>Explore opportunities</h1><p>Find a direction that fits your skills and ambitions.</p></div>
     <OpportunitySearch key={`${search.q ?? ""}-${search.location ?? ""}`} initial={search} />
