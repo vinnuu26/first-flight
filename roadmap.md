@@ -1,6 +1,39 @@
-# Campus Career Connect
+# Firstlight implementation roadmap
 
-- [x] Phase 1: foundation, reusable design system, application shell, themes, responsive verification.
-- [ ] Phase 2: public pages, homepage sections, opportunity search and details, responsive verification.
-- [ ] Add the personal contact email; awaiting the exact public address.
-- [ ] Phase 3–9: held until approval of each preceding phase; follow the supplied brief sequentially.
+Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data require a real approved backend; no fake auth or persistence will be shipped.
+
+## Delivery phases
+
+| Phase | Scope | Status |
+|---|---|---|
+| 0 | Repository audit, baseline, implementation map | Complete; validation tools unavailable |
+| 1 | Firstlight brand system and shared shell | In progress |
+| 2 | Landing page, public information architecture and route shells | Pending |
+| 3 | Domain contracts, validation, sample fixtures and backend schema request | Pending |
+| 4 | Company directory and historical company intelligence | Pending; requires approved institutional records |
+| 5 | Eligibility matching and recruitment process explorer | Pending; requires approved drive criteria |
+| 6 | Transparent placement insights | Pending; requires authorized aggregate data |
+| 7 | Moderated interview experiences and preparation hub | Pending; moderation/persistence requires backend |
+| 8 | Verified opportunities and recruiter review | Pending; verification/persistence requires backend |
+| 9 | Authentication and student profiles | Blocked until backend/auth provider and configuration are approved |
+| 10 | Admin verification, moderation, and audit trail | Blocked until backend and server-side authorization are configured |
+| 11 | Integration, accessibility, security, and release QA | Pending; browser automation and local toolchain availability to be checked |
+| 12 | Setup, operations, and pilot handover documentation | Pending |
+
+## Phase 0 record
+
+- Active app root confirmed as this repository root; nested `pocket-glow-navigation-main/` is a reference copy and is not being overwritten.
+- Root stack, routes, existing features, missing backend/auth, protected files, owner decisions, and risks are recorded in `IMPLEMENTATION_AUDIT.md`.
+- Baseline lint/test/build were attempted with `npm.cmd`; scripts could not locate `eslint`, `vitest`, and `vite` in the local install. PowerShell `npm` itself is blocked by execution policy. No baseline pass is claimed.
+- Root `AGENTS.md` rules apply. `.lovable/`, schema/migrations, secrets, and generated route files remain protected.
+
+## Blockers and owner inputs
+
+- Restore/install the project dependency toolchain in the active root to run lint, tests, build, and UI checks.
+- Supply institution identity and approved data sources/publishing policy.
+- Choose and configure backend/auth/storage through the approved Lovable-managed workflow; provide server-side authorization requirements, role provisioning, privacy/retention decisions, and contact/recruiter verification policies.
+
+## Commit tracking
+
+Phase 0 commit: pending.
+Phase 1 commit: pending.
