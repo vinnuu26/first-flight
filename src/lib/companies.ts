@@ -19,10 +19,10 @@ export interface CompanyRepository {
 
 export function validateCompanySearch(input: Record<string, unknown>): CompanySearch {
   const search: CompanySearch = {};
-  if (typeof input.q === "string") search.q = input.q.trim().slice(0, 120);
-  if (typeof input.sector === "string") search.sector = input.sector.trim().slice(0, 80);
-  if (typeof input.year === "string" && academicYearSchema.safeParse(input.year).success) {
-    search.year = input.year;
+  if (typeof input["q"] === "string") search.q = input["q"].trim().slice(0, 120);
+  if (typeof input["sector"] === "string") search.sector = input["sector"].trim().slice(0, 80);
+  if (typeof input["year"] === "string" && academicYearSchema.safeParse(input["year"]).success) {
+    search.year = input["year"];
   }
   return search;
 }

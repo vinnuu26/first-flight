@@ -11,11 +11,11 @@ export interface OpportunityRepository {
 
 export function validateOpportunitySearch(input: Record<string, unknown>): OpportunitySearch {
   const output: OpportunitySearch = {};
-  if (typeof input.q === "string") output.q = input.q.slice(0, 200);
-  if (typeof input.type === "string" && opportunityTypes.some((type) => type === input.type)) {
-    output.type = input.type;
+  if (typeof input["q"] === "string") output.q = input["q"].slice(0, 200);
+  if (typeof input["type"] === "string" && opportunityTypes.some((type) => type === input["type"])) {
+    output.type = input["type"];
   }
-  if (typeof input.location === "string") output.location = input.location.slice(0, 100);
+  if (typeof input["location"] === "string") output.location = input["location"].slice(0, 100);
   return output;
 }
 

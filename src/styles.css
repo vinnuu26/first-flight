@@ -263,6 +263,14 @@
 .company-search-field { display: grid; gap: 7px; min-width: 0; }
 .company-search-field label { font-size: 12px; font-weight: 600; }
 .company-search > button { min-height: 40px; }
+.insights-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 14px; padding: 20px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); box-shadow: var(--shadow-soft); }
+.insights-filters > button { min-height: 40px; }
+.metric-definitions { margin-top: 24px; padding: 24px; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); }
+.metric-definitions h2 { font-family: var(--font-display); font-size: 20px; margin-bottom: 18px; }
+.metric-definitions dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.metric-definitions dl > div { padding-top: 14px; border-top: 1px solid var(--border); }
+.metric-definitions dt { font-weight: 600; font-size: 13px; }
+.metric-definitions dd { margin-top: 8px; color: var(--muted-foreground); font-size: 12px; line-height: 1.7; }
 .record-status-note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 24px; border: 1px solid var(--border); border-left: 3px solid var(--warning); border-radius: 0.75rem; background: color-mix(in oklch, var(--warning) 7%, var(--card)); color: var(--muted-foreground); }
 .record-status-note svg { flex: none; color: var(--warning); }
 .drive-section, .company-history-section { padding: 24px; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); box-shadow: var(--shadow-soft); }
@@ -523,6 +531,8 @@
   .trust-inner { grid-template-columns: auto minmax(0, 1fr); }
   .trust-inner > a { grid-column: 2; }
   .company-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insights-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-definitions dl { grid-template-columns: minmax(0, 1fr); }
   .drive-detail-grid, .company-history-grid { grid-template-columns: minmax(0, 1fr); }
   .criteria-list { grid-template-columns: minmax(0, 1fr); }
 }
@@ -536,6 +546,8 @@
   .trust-inner > a { grid-column: 1; }
   .company-search { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .company-search > button { width: 100%; }
+  .insights-filters { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .insights-filters > button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
