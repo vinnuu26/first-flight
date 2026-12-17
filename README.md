@@ -32,6 +32,9 @@ The `dev` script starts Vite. The TanStack router plugin discovers route files a
 | `bun run lint` | Run ESLint |
 | `bun run test` | Run Vitest once |
 | `bun run test:watch` | Run Vitest in watch mode |
+| `bun run typecheck` | Run the TypeScript compiler without emitting files |
+| `bun run format:check` | Check formatting without modifying files |
+| `bun run format` | Format canonical, non-generated files |
 | `bun run build` | Build the production app |
 | `bun run preview` | Preview the production build |
 

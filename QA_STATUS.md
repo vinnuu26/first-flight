@@ -8,6 +8,8 @@
 |---|---|---|
 | `git diff --check` | Passed | No whitespace errors in committed changes at this checkpoint. |
 | `npm.cmd run lint` | Blocked | Script starts, but `eslint` is not available in the local install. |
+| `npm.cmd run typecheck` | Blocked | Script is now defined as `tsc --noEmit`, but `tsc` is not available. Strict unused checks were enabled and remain unverified. |
+| `npm.cmd run format:check` | Blocked | Non-writing Prettier check is now defined, but `prettier` is not available. |
 | `npm.cmd run test` | Blocked | Script starts, but `vitest` is not available in the local install. |
 | `npm.cmd run build` | Blocked | Script starts, but `vite` is not available in the local install. |
 | TypeScript check | Blocked | `tsc` is not available. No TypeScript result is claimed. |
@@ -23,6 +25,8 @@
 - Application actions require a verified published record, valid official URL, and a non-expired deadline. These guards are unit-tested in source but the tests could not execute.
 - Admin, recruiter, and student workspace routes clearly state the missing services and do not show live counts or claim a session.
 - `.lovable/`, schema/migration files, and generated route tree were not changed.
+- Package and TypeScript config JSON parsed successfully, and `node --check eslint.config.js` passed. These syntax checks do not replace lint, typecheck, formatting, tests, or build.
+- The lint config now ignores only the generated route tree and nested reference app; Prettier ignores the generated tree, nested reference, managed metadata, dependencies, and the protected user PRD.
 
 ## Worktree and next action
 
