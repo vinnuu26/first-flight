@@ -83,3 +83,4 @@ Phase 12 commit: `424839c`.
 | Step | Scope | Status |
 |---|---|---|
 | 1 | Live Git audit and preservation baseline | Complete for HEAD `52e5bf2`; current user route-tree/npm-lock changes and local PRD are recorded in the re-audit section and preserved |
+| 2 | Compare both trees, migrate unique code, remove duplicate | Complete: 123 tracked nested files reviewed; no unique behavior was safe/useful to port; duplicate app and metadata removed. See migration table in repository audit |

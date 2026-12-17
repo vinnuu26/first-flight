@@ -70,6 +70,23 @@ The nested copy also contains tracked `.lovable/project.json`, `.lovable/reviews
 
 The active root contains no unimplemented AI product claims or integrations to remove. No AI-related package, client, route, prompt, feature card, or environment variable was found. Lovable gateway instructions and Bun's package-name allowlist remain as managed platform configuration. The nested reference includes unapproved feature ideas, but the tree is preserved under the nested Lovable metadata blocker; it is not treated as part of the active app. No feature/source changes were warranted in this phase.
 
+## Standalone cleanup step 2 — duplicate-tree comparison and disposition
+
+Immediately before removal, the nested tree had 123 tracked files: 62 were identical to root counterparts, 37 shared a path but differed, and 24 had no root counterpart. There were no ignored or untracked nested files. The root app, current generated route tree, root router/configuration, and prior implementation audit confirmed the root as canonical. The user explicitly authorized removal of the duplicate and its Lovable metadata in this cleanup request.
+
+| Nested-only files | Purpose and root comparison | Decision |
+|---|---|---|
+| `.kiro/steering/firstlight-identity.md`, `.kiro/steering/project-rules.md` | Brand colors/type, sample trust, generated route, and URL filter rules; the active root already has those tokens, policies, routes, and contracts | No code to port; retain only applicable operational guidance in root docs |
+| `.lovable/reviews/revamp.md` (plus nested project/review metadata at shared paths) | Lovable project/review bookkeeping, not product code | Removed with the obsolete nested app under explicit user authorization |
+| `src/components/home/{categories,companies-teaser,final-cta,hero,honesty-strip,how-it-works,latest-opportunities,prep-band,reveal,toolkit-preview}.tsx` | Older alternate homepage composition; root `src/routes/index.tsx` already presents companies, insights, approved experiences, preparation, sample-only listings, and trust boundaries | Not ported: superseded presentation and no missing domain behavior |
+| `src/components/layout/page-header.tsx` | Generic page wrapper; current root shell/routes already provide their page layout | Not ported: no root use case requires this duplicate |
+| `src/components/opportunities/{active-filters,mobile-filter-sheet,opportunities.test,opportunity-card-skeleton,opportunity-monogram}.tsx` | Older filter UI and tests around the old opportunity surface. The mobile sheet models “Any type” with an empty-string item and uses its own navigation/search contract; root has URL filters, search, cards, and empty states | Not ported: stale behavior/test contract; no safe unique domain logic |
+| `src/lib/hero-form.test.ts`, `src/routes/-pages.test.ts` | Tests for nested hero/account pages not present in the root | Not ported: they do not test active root behavior |
+| `src/routes/login.tsx`, `register.tsx` | Placeholder account forms without a backend | Not ported: would undermine the root's explicit unavailable-auth boundary |
+| `src/routes/interview-prep.tsx` | Older standalone prep screen | Not ported: root `src/routes/preparation.tsx` already has validated filters and evidence-based empty state |
+
+The nested app has now been removed. Its stale AI-related copy, duplicate lockfiles, app code, managed project metadata, steering, and install artifacts are no longer in the repository. No unrelated root implementation was overwritten.
+
 ## Phase 5 deletion report
 
 - Removed `pocket-glow-navigation-main/install-log.txt` after inspection confirmed it was an npm install command log with machine-local paths; a credential-pattern scan detected no token/password/secret/authorization values. It is not Lovable metadata or source content.
