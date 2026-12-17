@@ -14,7 +14,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 | 5 | Eligibility matching and recruitment process explorer | Read-only missing-data explorer implemented; live matching requires approved drive criteria and trusted student profiles |
 | 6 | Transparent placement insights | Validated URL filters and definitions implemented; metrics/charts await approved aggregate data |
 | 7 | Moderated interview experiences and preparation hub | Safe read-only subset committed; phase blocked until backend/auth enables submissions, moderation, reports, and private progress |
-| 8 | Verified opportunities and recruiter review | Pending; verification/persistence requires backend |
+| 8 | Verified opportunities and recruiter review | Lifecycle, expiry, and application guards implemented; recruiter/admin review and live listings blocked until backend is configured |
 | 9 | Authentication and student profiles | Blocked until backend/auth provider and configuration are approved |
 | 10 | Admin verification, moderation, and audit trail | Blocked until backend and server-side authorization are configured |
 | 11 | Integration, accessibility, security, and release QA | Pending; browser automation and local toolchain availability to be checked |
@@ -34,6 +34,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 - Phase 4 commit: `26288f7` (`feat(company): add institution-aware company directory and intelligence profiles`).
 - Phase 5 commit: `97fff52` (`feat(placement): add eligibility matching and recruitment process explorer`).
 - Phase 6 commit: `8d04fb6` (`feat(analytics): add transparent campus placement insights dashboard`).
+- Phase 7 commit: `9907c9f` (`chore(preparation): add read-only experience filters and document backend blocker`).
 
 ## Blockers and owner inputs
 
@@ -50,4 +51,5 @@ Phase 3 commit: `5ada525`.
 Phase 4 commit: `26288f7`.
 Phase 5 commit: `97fff52`.
 Phase 6 commit: `8d04fb6`.
-Phase 7 commit: pending.
+Phase 7 commit: `9907c9f`.
+Phase 8 commit: pending.
