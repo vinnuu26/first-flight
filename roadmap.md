@@ -1,6 +1,6 @@
 # Firstlight implementation roadmap
 
-Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data require a real approved backend; no fake auth or persistence will be shipped.
+Implementation basis: the Firstlight product brief supplied for this task. Live accounts and institutional data require a real approved backend; no fake auth or persistence will be shipped.
 
 ## Delivery phases
 
@@ -18,7 +18,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 | 9 | Authentication and student profiles | Blocked; provider, institution policies, and test accounts required (`AUTH_SETUP_BLOCKER.md`) |
 | 10 | Admin verification, moderation, and audit trail | Blocked; backend, admin provisioning, evidence policy, and server-side authorization required (`ADMIN_WORKFLOW_BLOCKER.md`) |
 | 11 | Integration, accessibility, security, and release QA | Blocked; lint/test/build tools and browser are unavailable (`QA_STATUS.md`) |
-| 12 | Setup, operations, and pilot handover documentation | Pending |
+| 12 | Setup, operations, and pilot handover documentation | Docs updated; pilot remains blocked on dependencies, backend, and institution decisions |
 
 ## Phase 0 record
 
@@ -38,6 +38,8 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 - Phase 8 commit: `c373f5e` (`chore(opportunities): guard publication and application access`).
 - Phase 9 commit: `e695f1a` (`chore(auth): document backend setup blocker for Firstlight authentication`).
 - Phase 10 commit: `3565ec7` (`chore(admin): document verification and moderation backend blocker`).
+- Phase 11 commit: `7ddfabb` (`chore(qa): document release validation blockers`).
+- The supplied `FIRSTLIGHT_PRD.md` remains a local, untracked input and is not published with the implementation commits.
 
 ## Blockers and owner inputs
 
@@ -58,4 +60,5 @@ Phase 7 commit: `9907c9f`.
 Phase 8 commit: `c373f5e`.
 Phase 9 commit: `e695f1a`.
 Phase 10 commit: `3565ec7`.
-Phase 11 commit: pending.
+Phase 11 commit: `7ddfabb`.
+Phase 12 commit: pending.
