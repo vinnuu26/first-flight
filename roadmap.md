@@ -11,7 +11,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 | 2 | Landing page, public information architecture and route shells | Implemented; lint/test/build and browser checks blocked by unavailable local toolchain |
 | 3 | Domain contracts, validation, sample fixtures and backend schema request | Implemented; test/build execution blocked by unavailable local toolchain |
 | 4 | Company directory and historical company intelligence | Search/filter UI implemented; verified company/drive content awaits approved institutional records |
-| 5 | Eligibility matching and recruitment process explorer | Pending; requires approved drive criteria |
+| 5 | Eligibility matching and recruitment process explorer | Read-only missing-data explorer implemented; live matching requires approved drive criteria and trusted student profiles |
 | 6 | Transparent placement insights | Pending; requires authorized aggregate data |
 | 7 | Moderated interview experiences and preparation hub | Pending; moderation/persistence requires backend |
 | 8 | Verified opportunities and recruiter review | Pending; verification/persistence requires backend |
@@ -31,6 +31,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 - Phase 2 commit: `8838802` (`feat(product): build Firstlight landing page and information architecture`).
 - Phase 3 adds the typed logical model, null-safe eligibility/metric helpers, Zod input schemas, dedicated sample fixtures and the Lovable schema request. No schema/migration files were edited.
 - Phase 3 commit: `5ada525` (`feat(data): define Firstlight domain models and trusted data contracts`).
+- Phase 4 commit: `26288f7` (`feat(company): add institution-aware company directory and intelligence profiles`).
 
 ## Blockers and owner inputs
 
@@ -44,4 +45,5 @@ Phase 0 commit: `56713a0`.
 Phase 1 commit: `b9c43b6`.
 Phase 2 commit: `8838802`.
 Phase 3 commit: `5ada525`.
-Phase 4 commit: pending.
+Phase 4 commit: `26288f7`.
+Phase 5 commit: pending.

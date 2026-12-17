@@ -263,6 +263,27 @@
 .company-search-field { display: grid; gap: 7px; min-width: 0; }
 .company-search-field label { font-size: 12px; font-weight: 600; }
 .company-search > button { min-height: 40px; }
+.record-status-note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 24px; border: 1px solid var(--border); border-left: 3px solid var(--warning); border-radius: 0.75rem; background: color-mix(in oklch, var(--warning) 7%, var(--card)); color: var(--muted-foreground); }
+.record-status-note svg { flex: none; color: var(--warning); }
+.drive-section, .company-history-section { padding: 24px; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); box-shadow: var(--shadow-soft); }
+.drive-section + .drive-section, .company-history-section + .company-history-section { margin-top: 18px; }
+.drive-section-heading { display: flex; gap: 12px; align-items: flex-start; }
+.drive-section-heading > svg { flex: none; color: var(--primary); }
+.drive-section-heading h2 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.drive-section-heading p { color: var(--muted-foreground); font-size: 13px; line-height: 1.6; }
+.eligibility-result { display: inline-flex; margin-block: 18px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 700; }
+.criteria-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.criteria-list li { min-width: 0; padding: 14px; border-radius: 0.75rem; background: var(--muted); }
+.criteria-list li > span:first-child { display: block; font-weight: 600; font-size: 13px; }
+.criterion-status { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; }
+.criterion-status[data-status="unknown"] { color: var(--muted-foreground); }
+.criterion-status[data-status="met"] { color: var(--success); }
+.criterion-status[data-status="not_met"] { color: var(--destructive); }
+.criteria-list li p { margin-top: 6px; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.empty-inline { display: grid; gap: 6px; margin-top: 20px; padding: 16px; border-radius: 0.75rem; background: var(--muted); color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
+.empty-inline a { color: var(--primary); font-weight: 600; }
+.drive-detail-grid, .company-history-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.company-history-section { margin-top: 24px; }
 @media (prefers-reduced-motion: no-preference) {
   .welcome-content { animation: welcome-enter 650ms ease-out both; }
   body, .shell-header, .welcome-note { transition: background-color 180ms ease, color 180ms ease; }
@@ -502,6 +523,8 @@
   .trust-inner { grid-template-columns: auto minmax(0, 1fr); }
   .trust-inner > a { grid-column: 2; }
   .company-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drive-detail-grid, .company-history-grid { grid-template-columns: minmax(0, 1fr); }
+  .criteria-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .firstlight-hero-inner { padding-block: 64px; }
