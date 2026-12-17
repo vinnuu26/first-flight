@@ -15,15 +15,15 @@ Implementation basis: the Firstlight product brief supplied for this task. Live 
 | 6 | Transparent placement insights | Validated URL filters and definitions implemented; metrics/charts await approved aggregate data |
 | 7 | Moderated interview experiences and preparation hub | Safe read-only subset committed; phase blocked until backend/auth enables submissions, moderation, reports, and private progress |
 | 8 | Verified opportunities and recruiter review | Lifecycle, expiry, and application guards implemented; recruiter/admin review and live listings blocked until backend is configured |
-| 9 | Authentication and student profiles | Blocked; provider, institution policies, and test accounts required (`AUTH_SETUP_BLOCKER.md`) |
-| 10 | Admin verification, moderation, and audit trail | Blocked; backend, admin provisioning, evidence policy, and server-side authorization required (`ADMIN_WORKFLOW_BLOCKER.md`) |
-| 11 | Integration, accessibility, security, and release QA | Blocked; lint/test/build tools and browser are unavailable (`QA_STATUS.md`) |
+| 9 | Authentication and student profiles | Blocked; provider, institution policies, and test accounts required ([auth blocker](docs/operations/auth-setup.md)) |
+| 10 | Admin verification, moderation, and audit trail | Blocked; backend, admin provisioning, evidence policy, and server-side authorization required ([admin blocker](docs/operations/admin-workflow.md)) |
+| 11 | Integration, accessibility, security, and release QA | Blocked; lint/test/build tools and browser are unavailable ([QA status](docs/operations/qa-status.md)) |
 | 12 | Setup, operations, and pilot handover documentation | Docs updated; pilot remains blocked on dependencies, backend, and institution decisions |
 
 ## Phase 0 record
 
 - Active app root confirmed as this repository root; nested `pocket-glow-navigation-main/` is a reference copy and is not being overwritten.
-- Root stack, routes, existing features, missing backend/auth, protected files, owner decisions, and risks are recorded in `IMPLEMENTATION_AUDIT.md`.
+- Current root, stack, duplicate-tree blocker, package contract, cleanup evidence, and risks are recorded in [the repository audit](docs/engineering/repository-audit.md). The initial product snapshot is archived under `docs/engineering/archive/`.
 - Baseline lint/test/build were attempted with `npm.cmd`; scripts could not locate `eslint`, `vitest`, and `vite` in the local install. PowerShell `npm` itself is blocked by execution policy. No baseline pass is claimed.
 - Root `AGENTS.md` rules apply. `.lovable/`, schema/migrations, secrets, and generated route files remain protected.
 - Phase 0 commit: `56713a0` (`docs: audit existing codebase and map Firstlight implementation`).
@@ -39,7 +39,7 @@ Implementation basis: the Firstlight product brief supplied for this task. Live 
 - Phase 9 commit: `e695f1a` (`chore(auth): document backend setup blocker for Firstlight authentication`).
 - Phase 10 commit: `3565ec7` (`chore(admin): document verification and moderation backend blocker`).
 - Phase 11 commit: `7ddfabb` (`chore(qa): document release validation blockers`).
-- The supplied `FIRSTLIGHT_PRD.md` remains a local, untracked input and is not published with the implementation commits.
+- The task-supplied PRD is intentionally not included in the repository.
 
 ## Blockers and owner inputs
 
@@ -61,7 +61,7 @@ Phase 8 commit: `c373f5e`.
 Phase 9 commit: `e695f1a`.
 Phase 10 commit: `3565ec7`.
 Phase 11 commit: `7ddfabb`.
-Phase 12 commit: pending.
+Phase 12 commit: `424839c`.
 
 ## Engineering quality follow-up
 
@@ -71,5 +71,6 @@ Phase 12 commit: pending.
 | 1 | Canonical app consolidation and package-manager contract | Partial: root package instructions aligned to Bun and tracked Vite cache removed; nested app consolidation blocked by its tracked Lovable project metadata; see audit |
 | 2 | Remove unimplemented AI feature residue | Active root audit complete; no unimplemented AI feature found. Nested copy preserved because its separate Lovable project metadata blocks consolidation |
 | 3 | Architecture review and domain boundary cleanup | Review documented in `docs/engineering/architecture.md`; no source refactor justified by the available evidence; server error-capture concurrency risk recorded for follow-up testing |
-| 4 | TypeScript, lint, formatting and code-quality hardening | Partial: strict unused checks, generated/reference-tree exclusions, typecheck and non-writing format check added. Lint/typecheck/format/test/build remain blocked because dependencies are unavailable; see `QA_STATUS.md` |
+| 4 | TypeScript, lint, formatting and code-quality hardening | Partial: strict unused checks, generated/reference-tree exclusions, typecheck and non-writing format check added. Lint/typecheck/format/test/build remain blocked because dependencies are unavailable; see [QA status](docs/operations/qa-status.md) |
 | 5 | Dead code, asset and dependency hygiene | Partial: removed verified nested npm install log; root tracked cache was removed in Phase 1. No source/UI assets or dependencies removed without runtime/plugin proof. Duplicate app remains owner-blocked; see audit |
+| 6 | Documentation system and source-of-truth alignment | Docs moved into engineering, data, backend, and operations sections; README shortened, links updated, and owner decisions consolidated. The supplied local PRD and managed Lovable files remain untouched |

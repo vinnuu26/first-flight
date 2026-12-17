@@ -1,4 +1,6 @@
-# Firstlight implementation audit
+# Archived Firstlight implementation audit snapshot
+
+This is the initial product implementation snapshot from before the subsequent feature and cleanup commits. Its route list, dependency state, and gap summary are historical and superseded by [the live repository audit](../repository-audit.md), [the architecture guide](../architecture.md), and [the current roadmap](../../../roadmap.md). Keep this file only as a record of the earlier checkpoint.
 
 ## Confirmed project root
 

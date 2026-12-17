@@ -15,7 +15,7 @@
 | TypeScript check | Blocked | `tsc` is not available. No TypeScript result is claimed. |
 | Dev server / route smoke test | Blocked | Vite is unavailable; file-based routes have not been rendered in this environment. The router plugin must regenerate `src/routeTree.gen.ts`; it was not hand-edited. |
 | Browser checks at 390/768/1440px, light/dark | Not performed | The app could not be started, so no screenshot, overflow, keyboard, or console result is claimed. |
-| Auth, role authorization, privacy and admin workflow | Blocked | No backend/auth provider, private storage, institution membership, or test accounts are configured. See `AUTH_SETUP_BLOCKER.md`, `ADMIN_WORKFLOW_BLOCKER.md`, and `BACKEND_SCHEMA_REQUEST.md`. |
+| Auth, role authorization, privacy and admin workflow | Blocked | No backend/auth provider, private storage, institution membership, or test accounts are configured. See [auth](auth-setup.md), [admin](admin-workflow.md), and the [schema request](../backend/schema-request.md). |
 
 ## Source-level review
 
@@ -31,4 +31,4 @@
 
 ## Worktree and next action
 
-The connected branch is `main`. The only untracked file is the user-supplied `FIRSTLIGHT_PRD.md`; it has not been staged or committed. Restore the project dependencies in the active root, run the listed commands, allow the TanStack plugin to regenerate the route tree, then perform browser/accessibility checks and address any findings before pilot.
+Restore Bun and the root dependencies, run the listed commands, allow the TanStack plugin to regenerate the route tree, then perform browser/accessibility checks and address any findings before pilot. The local user-supplied PRD is intentionally not part of the repository.

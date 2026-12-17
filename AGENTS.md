@@ -35,3 +35,5 @@ use the editor.
 - Store only appearance preferences in browser storage; future user records and private files require a secured Cloud backend.
 - Keep educational opportunity fixtures separate from UI and mark them as demonstrations; never treat fixtures as verified or application-ready records.
 - Keep public search filters in validated URL parameters so homepage search, categories, and shareable results use one filtering contract.
+
+For current setup, module boundaries, and release blockers, see `README.md`, `docs/engineering/architecture.md`, `docs/engineering/contributing.md`, and `docs/operations/pilot-readiness.md`.

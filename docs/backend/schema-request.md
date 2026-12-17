@@ -1,6 +1,6 @@
 # Firstlight backend schema request
 
-**Status:** Owner/Lovable action required. This document describes a logical schema request only; no migration or schema file has been changed. The active repository has no configured database/auth provider, and `AGENTS.md` reserves schema changes for Lovable.
+**Status:** Owner/Lovable action required. This document describes a logical schema request only; no migration or schema file has been changed. The active repository has no configured database/auth provider, and the root [`AGENTS.md`](../../AGENTS.md) reserves schema changes for Lovable.
 
 ## Required platform choices and decisions
 

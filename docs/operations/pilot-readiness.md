@@ -9,7 +9,7 @@
 - Explicit domain/provenance/status types, input schemas, sample-only opportunity repository, eligibility evaluator, unknown-safe metric helpers, and unit tests.
 - Validated, shareable search filters for opportunities, companies, placement insights, interview experiences, and preparation.
 - Guard rules requiring verified publication and safe official URLs before an application action could be enabled.
-- Backend, auth, and admin action requirements in `BACKEND_SCHEMA_REQUEST.md`, `AUTH_SETUP_BLOCKER.md`, and `ADMIN_WORKFLOW_BLOCKER.md`.
+- Backend, auth, and admin action requirements in [the schema request](../backend/schema-request.md), [the auth blocker](auth-setup.md), and [the admin blocker](admin-workflow.md).
 
 ## Not live
 
@@ -37,8 +37,8 @@
 
 ## Owner decisions
 
-Key unresolved items include institution identity/domain, backend/auth provider, authorized admin provisioning, approved historical data sources/fields, privacy/retention and consent policies, anonymous contributor policy, recruiter verification, support email, compensation display, and safe aggregate thresholds.
+See the [owner decisions checklist](owner-decisions.md) for the consolidated institution and platform choices.
 
 ## Current repository state
 
-The source branch is `main` and phase commits have been pushed to `https://github.com/vinnuu26/first-flight.git`. `FIRSTLIGHT_PRD.md` was supplied as an untracked local file and was intentionally not staged into Git. `QA_STATUS.md` records the detailed validation limits.
+The source branch is `main`. [QA status](qa-status.md) records the detailed validation limits. The task-supplied product brief is not included in the repository.

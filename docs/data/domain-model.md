@@ -26,4 +26,4 @@ The only bundled opportunity examples are in `src/lib/sample-data/opportunities.
 
 ## Unresolved backend dependencies
 
-No backend/auth/storage provider is configured in the active root. See `BACKEND_SCHEMA_REQUEST.md` for proposed tables, indexes, access policies, private resume storage, audit requirements, and seed policy. Institution identity, allowed source records, privacy thresholds, retention, moderator provisioning, and recruiter verification must be approved before those records can be populated.
+No backend/auth/storage provider is configured in the active root. See the [backend schema request](../backend/schema-request.md) for proposed tables, indexes, access policies, private resume storage, audit requirements, and seed policy. Institution identity, allowed source records, privacy thresholds, retention, moderator provisioning, and recruiter verification must be approved before those records can be populated.
