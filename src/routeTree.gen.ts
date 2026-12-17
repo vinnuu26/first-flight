@@ -11,11 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CompaniesRouteImport } from './routes/companies'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as InterviewExperiencesRouteImport } from './routes/interview-experiences'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
+import { Route as PlacementInsightsRouteImport } from './routes/placement-insights'
+import { Route as PreparationRouteImport } from './routes/preparation'
+import { Route as RecruiterRouteImport } from './routes/recruiter'
+import { Route as CompaniesCompanyIdRouteImport } from './routes/companies.$companyId'
+import { Route as InterviewExperiencesExperienceIdRouteImport } from './routes/interview-experiences.$experienceId'
 import { Route as OpportunitiesIndexRouteImport } from './routes/opportunities.index'
 import { Route as OpportunitiesIdRouteImport } from './routes/opportunities.$id'
+import { Route as CompaniesCompanyIdDrivesDriveIdRouteImport } from './routes/companies.$companyId.drives.$driveId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompaniesRoute = CompaniesRouteImport.update({
@@ -37,11 +51,47 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterviewExperiencesRoute = InterviewExperiencesRouteImport.update({
+  id: '/interview-experiences',
+  path: '/interview-experiences',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpportunitiesRoute = OpportunitiesRouteImport.update({
   id: '/opportunities',
   path: '/opportunities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlacementInsightsRoute = PlacementInsightsRouteImport.update({
+  id: '/placement-insights',
+  path: '/placement-insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreparationRoute = PreparationRouteImport.update({
+  id: '/preparation',
+  path: '/preparation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruiterRoute = RecruiterRouteImport.update({
+  id: '/recruiter',
+  path: '/recruiter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompaniesCompanyIdRoute = CompaniesCompanyIdRouteImport.update({
+  id: '/$companyId',
+  path: '/$companyId',
+  getParentRoute: () => CompaniesRoute,
+} as any)
+const InterviewExperiencesExperienceIdRoute =
+  InterviewExperiencesExperienceIdRouteImport.update({
+    id: '/$experienceId',
+    path: '/$experienceId',
+    getParentRoute: () => InterviewExperiencesRoute,
+  } as any)
 const OpportunitiesIndexRoute = OpportunitiesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -52,69 +102,135 @@ const OpportunitiesIdRoute = OpportunitiesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => OpportunitiesRoute,
 } as any)
+const CompaniesCompanyIdDrivesDriveIdRoute =
+  CompaniesCompanyIdDrivesDriveIdRouteImport.update({
+    id: '/drives/$driveId',
+    path: '/drives/$driveId',
+    getParentRoute: () => CompaniesCompanyIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/companies': typeof CompaniesRoute
+  '/admin': typeof AdminRoute
+  '/companies': typeof CompaniesRouteWithChildren
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/interview-experiences': typeof InterviewExperiencesRouteWithChildren
   '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/placement-insights': typeof PlacementInsightsRoute
+  '/preparation': typeof PreparationRoute
+  '/recruiter': typeof RecruiterRoute
+  '/companies/$companyId': typeof CompaniesCompanyIdRouteWithChildren
+  '/interview-experiences/$experienceId': typeof InterviewExperiencesExperienceIdRoute
   '/opportunities/$id': typeof OpportunitiesIdRoute
   '/opportunities/': typeof OpportunitiesIndexRoute
+  '/companies/$companyId/drives/$driveId': typeof CompaniesCompanyIdDrivesDriveIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/companies': typeof CompaniesRoute
+  '/admin': typeof AdminRoute
+  '/companies': typeof CompaniesRouteWithChildren
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/interview-experiences': typeof InterviewExperiencesRouteWithChildren
+  '/placement-insights': typeof PlacementInsightsRoute
+  '/preparation': typeof PreparationRoute
+  '/recruiter': typeof RecruiterRoute
+  '/companies/$companyId': typeof CompaniesCompanyIdRouteWithChildren
+  '/interview-experiences/$experienceId': typeof InterviewExperiencesExperienceIdRoute
   '/opportunities/$id': typeof OpportunitiesIdRoute
   '/opportunities': typeof OpportunitiesIndexRoute
+  '/companies/$companyId/drives/$driveId': typeof CompaniesCompanyIdDrivesDriveIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/companies': typeof CompaniesRoute
+  '/admin': typeof AdminRoute
+  '/companies': typeof CompaniesRouteWithChildren
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/interview-experiences': typeof InterviewExperiencesRouteWithChildren
   '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/placement-insights': typeof PlacementInsightsRoute
+  '/preparation': typeof PreparationRoute
+  '/recruiter': typeof RecruiterRoute
+  '/companies/$companyId': typeof CompaniesCompanyIdRouteWithChildren
+  '/interview-experiences/$experienceId': typeof InterviewExperiencesExperienceIdRoute
   '/opportunities/$id': typeof OpportunitiesIdRoute
   '/opportunities/': typeof OpportunitiesIndexRoute
+  '/companies/$companyId/drives/$driveId': typeof CompaniesCompanyIdDrivesDriveIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/companies'
     | '/contact'
+    | '/dashboard'
+    | '/interview-experiences'
     | '/opportunities'
+    | '/placement-insights'
+    | '/preparation'
+    | '/recruiter'
+    | '/companies/$companyId'
+    | '/interview-experiences/$experienceId'
     | '/opportunities/$id'
     | '/opportunities/'
+    | '/companies/$companyId/drives/$driveId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/admin'
     | '/companies'
     | '/contact'
+    | '/dashboard'
+    | '/interview-experiences'
+    | '/placement-insights'
+    | '/preparation'
+    | '/recruiter'
+    | '/companies/$companyId'
+    | '/interview-experiences/$experienceId'
     | '/opportunities/$id'
     | '/opportunities'
+    | '/companies/$companyId/drives/$driveId'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/companies'
     | '/contact'
+    | '/dashboard'
+    | '/interview-experiences'
     | '/opportunities'
+    | '/placement-insights'
+    | '/preparation'
+    | '/recruiter'
+    | '/companies/$companyId'
+    | '/interview-experiences/$experienceId'
     | '/opportunities/$id'
     | '/opportunities/'
+    | '/companies/$companyId/drives/$driveId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  CompaniesRoute: typeof CompaniesRoute
+  AdminRoute: typeof AdminRoute
+  CompaniesRoute: typeof CompaniesRouteWithChildren
   ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
+  InterviewExperiencesRoute: typeof InterviewExperiencesRouteWithChildren
   OpportunitiesRoute: typeof OpportunitiesRouteWithChildren
+  PlacementInsightsRoute: typeof PlacementInsightsRoute
+  PreparationRoute: typeof PreparationRoute
+  RecruiterRoute: typeof RecruiterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -133,6 +249,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/companies': {
       id: '/companies'
       path: '/companies'
@@ -147,12 +270,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interview-experiences': {
+      id: '/interview-experiences'
+      path: '/interview-experiences'
+      fullPath: '/interview-experiences'
+      preLoaderRoute: typeof InterviewExperiencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunities': {
       id: '/opportunities'
       path: '/opportunities'
       fullPath: '/opportunities'
       preLoaderRoute: typeof OpportunitiesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/placement-insights': {
+      id: '/placement-insights'
+      path: '/placement-insights'
+      fullPath: '/placement-insights'
+      preLoaderRoute: typeof PlacementInsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preparation': {
+      id: '/preparation'
+      path: '/preparation'
+      fullPath: '/preparation'
+      preLoaderRoute: typeof PreparationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recruiter': {
+      id: '/recruiter'
+      path: '/recruiter'
+      fullPath: '/recruiter'
+      preLoaderRoute: typeof RecruiterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/companies/$companyId': {
+      id: '/companies/$companyId'
+      path: '/$companyId'
+      fullPath: '/companies/$companyId'
+      preLoaderRoute: typeof CompaniesCompanyIdRouteImport
+      parentRoute: typeof CompaniesRoute
+    }
+    '/interview-experiences/$experienceId': {
+      id: '/interview-experiences/$experienceId'
+      path: '/$experienceId'
+      fullPath: '/interview-experiences/$experienceId'
+      preLoaderRoute: typeof InterviewExperiencesExperienceIdRouteImport
+      parentRoute: typeof InterviewExperiencesRoute
     }
     '/opportunities/': {
       id: '/opportunities/'
@@ -168,8 +340,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpportunitiesIdRouteImport
       parentRoute: typeof OpportunitiesRoute
     }
+    '/companies/$companyId/drives/$driveId': {
+      id: '/companies/$companyId/drives/$driveId'
+      path: '/drives/$driveId'
+      fullPath: '/companies/$companyId/drives/$driveId'
+      preLoaderRoute: typeof CompaniesCompanyIdDrivesDriveIdRouteImport
+      parentRoute: typeof CompaniesCompanyIdRoute
+    }
   }
 }
+
+interface CompaniesCompanyIdRouteChildren {
+  CompaniesCompanyIdDrivesDriveIdRoute: typeof CompaniesCompanyIdDrivesDriveIdRoute
+}
+
+const CompaniesCompanyIdRouteChildren: CompaniesCompanyIdRouteChildren = {
+  CompaniesCompanyIdDrivesDriveIdRoute: CompaniesCompanyIdDrivesDriveIdRoute,
+}
+
+const CompaniesCompanyIdRouteWithChildren =
+  CompaniesCompanyIdRoute._addFileChildren(CompaniesCompanyIdRouteChildren)
+
+interface CompaniesRouteChildren {
+  CompaniesCompanyIdRoute: typeof CompaniesCompanyIdRouteWithChildren
+}
+
+const CompaniesRouteChildren: CompaniesRouteChildren = {
+  CompaniesCompanyIdRoute: CompaniesCompanyIdRouteWithChildren,
+}
+
+const CompaniesRouteWithChildren = CompaniesRoute._addFileChildren(
+  CompaniesRouteChildren,
+)
+
+interface InterviewExperiencesRouteChildren {
+  InterviewExperiencesExperienceIdRoute: typeof InterviewExperiencesExperienceIdRoute
+}
+
+const InterviewExperiencesRouteChildren: InterviewExperiencesRouteChildren = {
+  InterviewExperiencesExperienceIdRoute: InterviewExperiencesExperienceIdRoute,
+}
+
+const InterviewExperiencesRouteWithChildren =
+  InterviewExperiencesRoute._addFileChildren(InterviewExperiencesRouteChildren)
 
 interface OpportunitiesRouteChildren {
   OpportunitiesIdRoute: typeof OpportunitiesIdRoute
@@ -188,9 +401,15 @@ const OpportunitiesRouteWithChildren = OpportunitiesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  CompaniesRoute: CompaniesRoute,
+  AdminRoute: AdminRoute,
+  CompaniesRoute: CompaniesRouteWithChildren,
   ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
+  InterviewExperiencesRoute: InterviewExperiencesRouteWithChildren,
   OpportunitiesRoute: OpportunitiesRouteWithChildren,
+  PlacementInsightsRoute: PlacementInsightsRoute,
+  PreparationRoute: PreparationRoute,
+  RecruiterRoute: RecruiterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

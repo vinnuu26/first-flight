@@ -1,54 +1,33 @@
 # Firstlight repository handover
 
 **Date:** 2026-12-17
-**State:** Source cleanup is partially complete; the app is not verified buildable or ready for pilot.
+**State:** Standalone source tree passes automated checks and production build; backend and institution-specific launch gates remain open.
 
-## Canonical runtime and repository layout
+## Runtime
 
-- Git root and active app: `C:/FIRST FLIGHT/CAMPUS-CAREER-CONNECT-`, branch `main`, remote `https://github.com/vinnuu26/first-flight.git`.
-- Root stack: React 19, TanStack Start/Router, TypeScript, Vite, Tailwind CSS v4, shadcn/Radix, TanStack Query, Recharts, Zod, and Vitest.
-- Root package manager: Bun, based on tracked `bun.lock` and `bunfig.toml`. Install from the root with `bun install --frozen-lockfile`.
-- Source layout: `src/routes/` for file routes, `src/components/` for shared/product UI, `src/lib/` for pure domain/search/validation helpers, and `src/lib/sample-data/` for fictional opportunity fixtures. Architecture is described in [the architecture guide](../engineering/architecture.md).
-- Docs are grouped in `docs/engineering/`, `docs/data/`, `docs/backend/`, and `docs/operations/`; `README.md` is the entry point and `roadmap.md` tracks product and cleanup phases.
+- Git root and canonical app: this repository, branch `main`, remote `https://github.com/vinnuu26/first-flight.git`.
+- Stack: React 19, TanStack Start/Router, TypeScript, Vite 8, Tailwind CSS v4, shadcn/Radix, TanStack Query, Recharts, Zod, Vitest.
+- Package manager: npm. Run `npm ci`, `npm run dev`, then the scripts listed in the README. The lock is `package-lock.json`.
+- Vite's TanStack Start plugin generates routes from `src/routes/`; the checked-in `src/routeTree.gen.ts` is generated. Production output is standard `dist/client` and `dist/server`.
+- The former nested `pocket-glow-navigation-main/` duplicate was compared and removed. No unique runtime code was safe to migrate; decisions are recorded in the [repository audit](../engineering/repository-audit.md).
+- Root Lovable metadata, telemetry, platform instructions, and build integration have been removed. No deployment provider is configured in the repository.
 
-## Consolidation and cleanup disposition
+## Validation
 
-- The root is confirmed as the active runtime by Git root, root package/build configuration, router, and docs.
-- `pocket-glow-navigation-main/` was removed after the user explicitly requested duplicate-tree removal. Its 123 tracked files were compared; no unique runtime behavior was ported. The per-group migration decisions are in the [repository audit](../engineering/repository-audit.md).
-- Root tracked Vite/Vitest cache and nested generated npm install log were removed. No product source, route, shared shadcn primitive, dependency, or image was removed without sufficient proof.
-- Root setup docs now agree with Bun. The nested project still has its own Bun and npm lockfiles because its disposition is unresolved.
-- Root has no CI workflow or deployment manifest. Deployment target is not confirmed by tracked configuration.
+- `npm run typecheck`: passed.
+- `npm run lint`: passed with 0 errors and 7 Fast Refresh warnings from theme/shadcn exports.
+- `npm run format:check`: passed.
+- `npm run test`: passed, 49 tests in 11 files; route tests cover all 16 current route patterns.
+- `npm run build`: passed with the standalone Vite/TanStack configuration.
+- Browser QA is still pending; see [QA status](qa-status.md).
 
-## Architecture and AI scope
+## Product and security boundaries
 
-- Route pages depend on shared UI and pure domain helpers; domain helpers do not import routes or React. No speculative service layer or backend was added.
-- No unimplemented AI feature, model client, prompt, AI API, or AI dependency was found in the active root. The nested reference and its stale AI-related copy have been removed.
-- Root Lovable project metadata, error telemetry, and platform instructions have been removed. The Vite build wrapper and dependency are scheduled for removal in cleanup step 4.
-- `src/lib/error-capture.ts` uses a process-global last-error shim for h3 SSR failures; concurrent failing requests may associate a log with the wrong error. `src/components/ui/chart.tsx` emits inline style text from chart config; validate config values before rendering untrusted chart data.
+- This app currently has no configured institution, authentication, backend, private storage, or moderation workflow. Dashboard/admin/recruiter routes are explicit unavailable states.
+- Opportunity fixtures are fictional demonstrations. Public company, experience, and insight repositories contain no institution-approved records by default.
+- Theme preference is the only browser-persisted state. Server-function CSRF middleware remains enabled. No environment file or secret is committed.
+- The local, user-supplied `FIRSTLIGHT_PRD.md` remains untracked and was preserved outside cleanup commits.
 
-## Validation evidence
+## Before a pilot
 
-- `git diff --check` passed at phase boundaries. `package.json` and `tsconfig.json` parsed, and `node --check eslint.config.js` passed.
-- `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run format:check`, `npm.cmd run test`, and `npm.cmd run build` were attempted after adding the scripts. Each is blocked because `eslint`, `tsc`, `prettier`, `vitest`, and `vite` are unavailable. Bun is not installed, so the frozen lockfile install could not be run. No lint, typecheck, format, test, or build pass is claimed.
-- The checked-in generated `src/routeTree.gen.ts` only registers the original home/about/companies/contact/opportunities routes, while source now includes newer routes. The plugin could not regenerate it; it must be regenerated before typecheck/build and route smoke tests.
-- Route match tests now cover the paths present in the current generated tree, but Vitest could not run. New routes have not been smoke-tested. No browser, responsive, keyboard, or accessibility run was performed.
-- No backend authorization or auth-provider test was possible. See [QA status](qa-status.md).
-
-## Trust and security
-
-- Browser storage contains only the theme preference. Sample opportunities remain isolated and application-ineligible; unknown eligibility/metrics stay unknown/null. Start server-function CSRF middleware remains present.
-- No environment file is tracked. A history scan for common OpenAI, GitHub, and AWS credential formats found no matching paths; this is not a proof for all possible secret formats. No secret values were printed.
-- `.lovable/` and telemetry were removed in cleanup step 3. The generated `src/routeTree.gen.ts`, schema/migration paths, and secrets were not hand-edited.
-- The local, user-supplied untracked `FIRSTLIGHT_PRD.md` remains preserved and is not part of the cleanup commits.
-
-## Owner actions before release
-
-1. Complete npm lockfile/package-manager consolidation, then run lint, typecheck, format check, tests, and a production build from a clean dependency install.
-3. Allow the TanStack plugin to regenerate the route tree, then smoke-test every current route.
-4. Perform browser checks at 390px, 768px, and 1440px in light/dark mode; check keyboard/focus, reduced motion, accessibility labels, overflow, and console errors.
-5. Select the approved backend/auth provider, implement schema and policies through the selected provider's supported workflow, provision test roles, and verify cross-role/private-data restrictions.
-6. Approve institution identity/data sources, privacy and retention, cohort suppression, contribution/recruiter policies, and public contact details. The [owner checklist](owner-decisions.md) and [pilot readiness](pilot-readiness.md) track these gates.
-
-## Cleanup commits
-
-The phase commits are on `main` and pushed to the configured remote. Recent cleanup work: `ccf881c` audit baseline, `9468e32` safe repository cleanup plus consolidation blocker, `1a6ffa8` AI scope audit, `1e6f688` architecture review, `02b8869` quality gates, `12c5210` artifact cleanup, `b9dc58d` docs reorganization, `6c2c91e` security review, and `53fcf04` route-match tests and QA blocker record.
+Choose an approved backend/auth provider; implement schema, role authorization, private-file policies, moderation, and audit workflows through its supported process. Approve institution identity, sources, privacy/retention, suppression thresholds, and contributor/recruiter rules. Then run browser and authorization QA with test roles. Track decisions in [owner decisions](owner-decisions.md) and gates in [pilot readiness](pilot-readiness.md).

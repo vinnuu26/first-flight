@@ -10,28 +10,28 @@ Before provisioning, confirm the institution identity/domain, authentication pro
 
 Use UUID primary keys, UTC timestamps, foreign keys, and an `institution_id` on every institutional record. Use soft archival for public institutional history where retention policy requires it.
 
-| Table | Required fields and relationships |
-|---|---|
-| `institutions` | `id`, `name`, nullable `domain`/`location`, settings JSON, created/updated timestamps |
-| `user_profiles` | `user_id` FK to auth identity, nullable display name, account status, timestamps |
-| `memberships` | `user_id`, `institution_id`, role enum (`student`, `contributor`, `placement_admin`, `recruiter`, `platform_admin`), approval actor/time, status |
-| `student_profiles` | `user_id`, `institution_id`, nullable program/branch/graduation year/CGPA/backlog count, skills, timestamps; no public resume URL |
-| `companies` | institution, canonical name, aliases, nullable sector/website/overview, verification status, source reference, verifier/time, timestamps |
-| `company_sources` | company FK, source type/reference/note, status, reviewer/time, created/updated timestamps |
-| `recruitment_drives` | institution/company FKs, academic year, nullable date range, drive type, source, status, reviewer/time, timestamps |
-| `roles` | drive FK, title, description, employment type, location, nullable verified compensation range/currency, skills, status, timestamps |
-| `eligibility_rules` | drive/role FKs, nullable eligible branches and graduation years, nullable minimum CGPA/backlog limit, effective period, source/status/reviewer metadata |
-| `selection_stages` | drive/role FKs, stable order, name, mode, nullable duration/topics/format, source/status/reviewer metadata |
-| `stage_outcomes` | drive/role/stage FKs, metric enum (`applied`, `appeared`, `shortlisted`, `offered`, `joined`), nullable aggregate count, metric definition, nullable shared `comparison_key` proving counts use the same cohort, privacy threshold, source/status/reviewer metadata |
-| `interview_experiences` | institution/contributor FKs, nullable company/drive/role FKs, attribution preference, moderation status, submission/update timestamps |
-| `experience_rounds` | experience FK, nullable selection-stage FK, category/topic/difficulty/advice, timestamps |
-| `experience_reports` | experience FK, reporter FK, reason, status, timestamps; private to moderation staff and reporter as policy allows |
-| `opportunities` | institution/company FKs, title, role/type/description/location, eligibility fields, nullable deadline/official URL, source/status/reviewer/time, created/updated timestamps |
-| `preparation_items` | institution FK, nullable role/stage/approved-experience FKs, title/reason, approved resource URL, order, status/source/reviewer metadata |
-| `bookmarks` | user FK, typed target ID, created timestamp |
-| `contribution_reviews` | submission FK/type, reviewer FK, decision/reason, created timestamp |
-| `audit_events` | institution/actor, entity type/ID, action, changed-field summary, created timestamp; immutable to clients |
-| `notifications` (optional) | recipient FK, kind/reference, nullable read timestamp, created timestamp; only if notifications are enabled |
+| Table                      | Required fields and relationships                                                                                                                                                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `institutions`             | `id`, `name`, nullable `domain`/`location`, settings JSON, created/updated timestamps                                                                                                                                                                               |
+| `user_profiles`            | `user_id` FK to auth identity, nullable display name, account status, timestamps                                                                                                                                                                                    |
+| `memberships`              | `user_id`, `institution_id`, role enum (`student`, `contributor`, `placement_admin`, `recruiter`, `platform_admin`), approval actor/time, status                                                                                                                    |
+| `student_profiles`         | `user_id`, `institution_id`, nullable program/branch/graduation year/CGPA/backlog count, skills, timestamps; no public resume URL                                                                                                                                   |
+| `companies`                | institution, canonical name, aliases, nullable sector/website/overview, verification status, source reference, verifier/time, timestamps                                                                                                                            |
+| `company_sources`          | company FK, source type/reference/note, status, reviewer/time, created/updated timestamps                                                                                                                                                                           |
+| `recruitment_drives`       | institution/company FKs, academic year, nullable date range, drive type, source, status, reviewer/time, timestamps                                                                                                                                                  |
+| `roles`                    | drive FK, title, description, employment type, location, nullable verified compensation range/currency, skills, status, timestamps                                                                                                                                  |
+| `eligibility_rules`        | drive/role FKs, nullable eligible branches and graduation years, nullable minimum CGPA/backlog limit, effective period, source/status/reviewer metadata                                                                                                             |
+| `selection_stages`         | drive/role FKs, stable order, name, mode, nullable duration/topics/format, source/status/reviewer metadata                                                                                                                                                          |
+| `stage_outcomes`           | drive/role/stage FKs, metric enum (`applied`, `appeared`, `shortlisted`, `offered`, `joined`), nullable aggregate count, metric definition, nullable shared `comparison_key` proving counts use the same cohort, privacy threshold, source/status/reviewer metadata |
+| `interview_experiences`    | institution/contributor FKs, nullable company/drive/role FKs, attribution preference, moderation status, submission/update timestamps                                                                                                                               |
+| `experience_rounds`        | experience FK, nullable selection-stage FK, category/topic/difficulty/advice, timestamps                                                                                                                                                                            |
+| `experience_reports`       | experience FK, reporter FK, reason, status, timestamps; private to moderation staff and reporter as policy allows                                                                                                                                                   |
+| `opportunities`            | institution/company FKs, title, role/type/description/location, eligibility fields, nullable deadline/official URL, source/status/reviewer/time, created/updated timestamps                                                                                         |
+| `preparation_items`        | institution FK, nullable role/stage/approved-experience FKs, title/reason, approved resource URL, order, status/source/reviewer metadata                                                                                                                            |
+| `bookmarks`                | user FK, typed target ID, created timestamp                                                                                                                                                                                                                         |
+| `contribution_reviews`     | submission FK/type, reviewer FK, decision/reason, created timestamp                                                                                                                                                                                                 |
+| `audit_events`             | institution/actor, entity type/ID, action, changed-field summary, created timestamp; immutable to clients                                                                                                                                                           |
+| `notifications` (optional) | recipient FK, kind/reference, nullable read timestamp, created timestamp; only if notifications are enabled                                                                                                                                                         |
 
 ## Constraints and indexes
 

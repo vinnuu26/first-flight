@@ -1,6 +1,6 @@
 # Firstlight pilot readiness
 
-**Decision:** Not ready for an institutional pilot. The interface and safe domain groundwork are present, but live operations depend on a configured backend, approved institutional source data, and a runnable local toolchain.
+**Decision:** Not ready for an institutional pilot. Source checks and the standalone build pass, but live operations depend on a configured backend, approved institutional source data, and browser QA.
 
 ## Delivered
 
@@ -20,20 +20,17 @@
 
 ## Verification results
 
-- `git diff --check` passed at the Phase 11 checkpoint.
-- `npm.cmd run lint`, `npm.cmd run test`, and `npm.cmd run build` were attempted repeatedly. They cannot start because `eslint`, `vitest`, and `vite` are not available in the local dependency install. `tsc`, Bun, and `node_modules/.bin` are also unavailable.
-- No browser could be started, so the 390px/768px/1440px, light/dark, keyboard, overflow, and console checks were not performed.
-- Domain tests are present but were not executed. No test, lint, or build pass is claimed.
+- `npm run typecheck`, `npm run format:check`, `npm run test` (49 tests), and `npm run build` pass. `npm run lint` reports 0 errors and 7 Fast Refresh warnings from theme/shadcn modules.
+- The route matcher covers every current generated route pattern. The TanStack Vite plugin regenerated the route tree.
+- The local production preview started, but the isolated browser could not reach localhost. Responsive, theme, keyboard, overflow, and console checks remain unverified.
 - No backend authorization checks or real-provider flows could be performed.
 
 ## Required before pilot
 
-1. Restore/install dependencies in the active root and pass lint, tests, and build.
-2. Let the TanStack plugin regenerate `src/routeTree.gen.ts`, then smoke-test all routes.
-3. Check 390px, 768px, and 1440px in light and dark, including keyboard/focus/reduced motion, screen-reader labels, and console errors.
-4. Select and configure an approved backend/auth provider, implement its schema/policies, provision role-specific test accounts, and verify cross-role/private-data restrictions.
-5. Obtain the institution identity, approved historical records and evidence, privacy/retention rules, cohort suppression threshold, public contact email, recruiter verification policy, and moderator process.
-6. Load records only after source review; run student, contributor, recruiter, and admin journeys with approved test data.
+1. Run browser QA at 390px, 768px, and 1440px in light and dark, including keyboard/focus/reduced motion, screen-reader labels, and console errors.
+2. Select and configure an approved backend/auth provider, implement its schema/policies, provision role-specific test accounts, and verify cross-role/private-data restrictions.
+3. Obtain the institution identity, approved historical records and evidence, privacy/retention rules, cohort suppression threshold, public contact email, recruiter verification policy, and moderator process.
+4. Load records only after source review; run student, contributor, recruiter, and admin journeys with approved test data.
 
 ## Owner decisions
 

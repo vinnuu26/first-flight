@@ -15,7 +15,11 @@ afterEach(() => {
 
 describe("Appearance", () => {
   it("switches between the required light and dark themes", () => {
-    render(<ThemeProvider><ThemeControl /></ThemeProvider>);
+    render(
+      <ThemeProvider>
+        <ThemeControl />
+      </ThemeProvider>,
+    );
     act(() => screen.getByRole("button").click());
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     act(() => screen.getByRole("button").click());
@@ -24,7 +28,11 @@ describe("Appearance", () => {
 
   it("restores a saved appearance preference", () => {
     localStorage.setItem("firstlight-theme", "dark");
-    render(<ThemeProvider><ThemeControl /></ThemeProvider>);
+    render(
+      <ThemeProvider>
+        <ThemeControl />
+      </ThemeProvider>,
+    );
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     act(() => screen.getByRole("button").click());
     expect(localStorage.getItem("firstlight-theme")).toBe("light");
@@ -32,7 +40,11 @@ describe("Appearance", () => {
 
   it("migrates the previous appearance preference", () => {
     localStorage.setItem("campus-career-connect-theme", "dark");
-    render(<ThemeProvider><ThemeControl /></ThemeProvider>);
+    render(
+      <ThemeProvider>
+        <ThemeControl />
+      </ThemeProvider>,
+    );
     expect(localStorage.getItem("firstlight-theme")).toBe("dark");
     expect(localStorage.getItem("campus-career-connect-theme")).toBeNull();
   });

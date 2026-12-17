@@ -10,9 +10,13 @@ const transitions: Readonly<Record<OpportunityStatus, readonly OpportunityStatus
   expired: ["archived"],
   closed: ["archived"],
   rejected: ["draft", "archived"],
+  archived: [],
 };
 
-export function canTransitionOpportunity(from: OpportunityLifecycleStatus, to: OpportunityLifecycleStatus): boolean {
+export function canTransitionOpportunity(
+  from: OpportunityLifecycleStatus,
+  to: OpportunityLifecycleStatus,
+): boolean {
   return from !== "sample" && to !== "sample" && transitions[from].includes(to);
 }
 
@@ -25,8 +29,10 @@ export function isApplicationAvailable(
   },
   now = Date.now(),
 ): boolean {
-  if (opportunity.status !== "published" || opportunity.verificationStatus !== "verified") return false;
-  if (!opportunity.officialUrl || !opportunityUrlSchema.safeParse(opportunity.officialUrl).success) return false;
+  if (opportunity.status !== "published" || opportunity.verificationStatus !== "verified")
+    return false;
+  if (!opportunity.officialUrl || !opportunityUrlSchema.safeParse(opportunity.officialUrl).success)
+    return false;
   if (opportunity.deadline === null) return true;
   const deadline = Date.parse(opportunity.deadline);
   return Number.isFinite(deadline) && deadline > now;

@@ -13,8 +13,22 @@ describe("unknown-safe metric helpers", () => {
   });
 
   it("computes conversion only for comparable non-increasing stage counts", () => {
-    const appeared = { driveId: "drive-1", roleId: "role-1", metric: "appeared" as const, count: 20, definition: "Candidates who appeared", comparisonKey: "same-cohort" };
-    const offered = { driveId: "drive-1", roleId: "role-1", metric: "offered" as const, count: 5, definition: "Candidates offered a role", comparisonKey: "same-cohort" };
+    const appeared = {
+      driveId: "drive-1",
+      roleId: "role-1",
+      metric: "appeared" as const,
+      count: 20,
+      definition: "Candidates who appeared",
+      comparisonKey: "same-cohort",
+    };
+    const offered = {
+      driveId: "drive-1",
+      roleId: "role-1",
+      metric: "offered" as const,
+      count: 5,
+      definition: "Candidates offered a role",
+      comparisonKey: "same-cohort",
+    };
     expect(stageConversion(appeared, offered)).toBe(0.25);
     expect(stageConversion(appeared, { ...offered, count: null })).toBeNull();
     expect(stageConversion(appeared, { ...offered, count: 25 })).toBeNull();

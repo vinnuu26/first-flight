@@ -1,15 +1,10 @@
 export type Id = string;
 export type IsoTimestamp = string;
 export type RecordStatus =
-  | "sample"
-  | "unverified"
-  | "pending_review"
-  | "verified"
-  | "rejected"
-  | "expired"
-  | "archived";
+  "sample" | "unverified" | "pending_review" | "verified" | "rejected" | "expired" | "archived";
 
-export type SourceType = "institutional_document" | "official_website" | "contributor" | "recruiter" | "other";
+export type SourceType =
+  "institutional_document" | "official_website" | "contributor" | "recruiter" | "other";
 
 export interface SourceProvenance {
   type: SourceType;
@@ -27,7 +22,8 @@ export interface VerificationMetadata {
   academicYear: string | null;
 }
 
-export type MembershipRole = "student" | "contributor" | "placement_admin" | "recruiter" | "platform_admin";
+export type MembershipRole =
+  "student" | "contributor" | "placement_admin" | "recruiter" | "platform_admin";
 
 export interface Institution {
   id: Id;
@@ -159,7 +155,16 @@ export interface StageOutcome {
 
 export type ModerationStatus = "pending_review" | "approved" | "rejected";
 export type AttributionPreference = "named" | "anonymous";
-export type ExperienceCategory = "aptitude" | "coding" | "data_structures" | "core_subject" | "project" | "system_design" | "behavioral" | "hr" | "other";
+export type ExperienceCategory =
+  | "aptitude"
+  | "coding"
+  | "data_structures"
+  | "core_subject"
+  | "project"
+  | "system_design"
+  | "behavioral"
+  | "hr"
+  | "other";
 
 export interface InterviewExperience {
   id: Id;
@@ -185,8 +190,17 @@ export interface ExperienceRound {
   advice: string | null;
 }
 
-export type OpportunityKind = "campus_placement" | "internship" | "full_time" | "off_campus" | "workshop" | "hackathon" | "career_event" | "training_program";
-export type OpportunityStatus = "draft" | "pending_review" | "published" | "expired" | "closed" | "rejected";
+export type OpportunityKind =
+  | "campus_placement"
+  | "internship"
+  | "full_time"
+  | "off_campus"
+  | "workshop"
+  | "hackathon"
+  | "career_event"
+  | "training_program";
+export type OpportunityStatus =
+  "draft" | "pending_review" | "published" | "expired" | "closed" | "rejected" | "archived";
 
 export interface Opportunity {
   id: Id;

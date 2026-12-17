@@ -27,14 +27,21 @@ export function validateCompanySearch(input: Record<string, unknown>): CompanySe
   return search;
 }
 
-export function filterCompanies(companies: readonly CompanyDirectoryRecord[], search: CompanySearch): CompanyDirectoryRecord[] {
+export function filterCompanies(
+  companies: readonly CompanyDirectoryRecord[],
+  search: CompanySearch,
+): CompanyDirectoryRecord[] {
   const query = search.q?.toLocaleLowerCase() ?? "";
   const sector = search.sector?.toLocaleLowerCase() ?? "";
-  return companies.filter((company) =>
-    record.company.verification.status === "verified"
-    && (!query || [record.company.canonicalName, ...record.company.aliases].some((name) => name.toLocaleLowerCase().includes(query)))
-    && (!sector || record.company.sector?.toLocaleLowerCase().includes(sector))
-    && (!search.year || record.visitAcademicYears.includes(search.year)),
+  return companies.filter(
+    (record) =>
+      record.company.verification.status === "verified" &&
+      (!query ||
+        [record.company.canonicalName, ...record.company.aliases].some((name) =>
+          name.toLocaleLowerCase().includes(query),
+        )) &&
+      (!sector || record.company.sector?.toLocaleLowerCase().includes(sector)) &&
+      (!search.year || record.visitAcademicYears.includes(search.year)),
   );
 }
 

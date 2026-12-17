@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { filterCompanies, validateCompanySearch } from "@/lib/companies";
-import type { CompanyDirectoryRecord, RecordStatus } from "@/lib/domain";
+import type { CompanyDirectoryRecord } from "@/lib/companies";
+import type { RecordStatus } from "@/lib/domain";
 
-function directoryRecord(status: RecordStatus, years: readonly string[] = ["2026-2027"]): CompanyDirectoryRecord {
+function directoryRecord(
+  status: RecordStatus,
+  years: readonly string[] = ["2026-2027"],
+): CompanyDirectoryRecord {
   return {
     company: {
       id: "test-company",
@@ -28,7 +32,9 @@ function directoryRecord(status: RecordStatus, years: readonly string[] = ["2026
 
 describe("company directory search contract", () => {
   it("accepts bounded query text and a valid academic year only", () => {
-    expect(validateCompanySearch({ q: "  Example  ", sector: "Technology", year: "2026-2027" })).toEqual({
+    expect(
+      validateCompanySearch({ q: "  Example  ", sector: "Technology", year: "2026-2027" }),
+    ).toEqual({
       q: "Example",
       sector: "Technology",
       year: "2026-2027",
@@ -39,8 +45,22 @@ describe("company directory search contract", () => {
   });
 
   it("only returns verified companies matching name, sector, and verified visit year", () => {
-    expect(filterCompanies([directoryRecord("unverified")], { q: "Example", sector: "Technology", year: "2026-2027" })).toEqual([]);
-    expect(filterCompanies([directoryRecord("verified")], { q: "Example", sector: "Technology", year: "2026-2027" })).toHaveLength(1);
-    expect(filterCompanies([directoryRecord("verified", ["2025-2026"])], { year: "2026-2027" })).toEqual([]);
+    expect(
+      filterCompanies([directoryRecord("unverified")], {
+        q: "Example",
+        sector: "Technology",
+        year: "2026-2027",
+      }),
+    ).toEqual([]);
+    expect(
+      filterCompanies([directoryRecord("verified")], {
+        q: "Example",
+        sector: "Technology",
+        year: "2026-2027",
+      }),
+    ).toHaveLength(1);
+    expect(
+      filterCompanies([directoryRecord("verified", ["2025-2026"])], { year: "2026-2027" }),
+    ).toEqual([]);
   });
 });

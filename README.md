@@ -4,14 +4,14 @@ Firstlight is a campus placement intelligence and career-readiness frontend. The
 
 ## Stack and setup
 
-React 19, TypeScript, TanStack Start/Router, Vite, Tailwind CSS v4, shadcn/Radix UI, TanStack Query, Recharts, Zod, and Vitest. Bun is the root package manager (`bun.lock`). With Bun installed:
+React 19, TypeScript, TanStack Start/Router, Vite, Tailwind CSS v4, shadcn/Radix UI, TanStack Query, Recharts, Zod, and Vitest. npm is the root package manager (`package-lock.json`). With Node.js installed:
 
 ```sh
-bun install --frozen-lockfile
-bun run dev
+npm ci
+npm run dev
 ```
 
-Run checks with `bun run lint`, `bun run typecheck`, `bun run format:check`, `bun run test`, and `bun run build`. `bun run format` writes formatting changes. Current outcomes and blockers are in [QA status](docs/operations/qa-status.md).
+Run checks with `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run test`, and `npm run build`. `npm run format` writes formatting changes. Current outcomes and blockers are in [QA status](docs/operations/qa-status.md).
 
 ## Routes
 

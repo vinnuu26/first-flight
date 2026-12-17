@@ -25,7 +25,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         }
       }
       if (stored === "light" || stored === "dark") initial = stored;
-    } catch { /* Appearance still works if storage is unavailable. */ }
+    } catch {
+      /* Appearance still works if storage is unavailable. */
+    }
     setTheme(initial);
     setReady(true);
   }, []);
@@ -34,10 +36,23 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (!ready) return;
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.style.colorScheme = theme;
-    try { localStorage.setItem(storageKey, theme); } catch { /* Storage is optional. */ }
+    try {
+      localStorage.setItem(storageKey, theme);
+    } catch {
+      /* Storage is optional. */
+    }
   }, [theme, ready]);
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme: () => setTheme(current => current === "light" ? "dark" : "light") }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider
+      value={{
+        theme,
+        toggleTheme: () => setTheme((current) => (current === "light" ? "dark" : "light")),
+      }}
+    >
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {

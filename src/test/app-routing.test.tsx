@@ -10,9 +10,20 @@ describe("App routing", () => {
   it.each([
     ["/", "/"],
     ["/about", "/about"],
+    ["/admin", "/admin"],
     ["/companies", "/companies"],
+    ["/companies/example-id", "/companies/$companyId"],
+    ["/companies/example-id/drives/example-drive", "/companies/$companyId/drives/$driveId"],
     ["/contact", "/contact"],
+    ["/dashboard", "/dashboard"],
+    ["/interview-experiences", "/interview-experiences"],
+    ["/interview-experiences/example-id", "/interview-experiences/$experienceId"],
+    ["/opportunities", "/opportunities/"],
+    ["/opportunities/", "/opportunities/"],
     ["/opportunities/example-id", "/opportunities/$id"],
+    ["/placement-insights", "/placement-insights"],
+    ["/preparation", "/preparation"],
+    ["/recruiter", "/recruiter"],
   ])("matches %s to its registered page", (pathname, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

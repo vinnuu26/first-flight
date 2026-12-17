@@ -36,7 +36,8 @@ export const demonstrationOpportunities: readonly DemonstrationOpportunity[] = [
     location: "Remote",
     eligibility: "Illustrative: students with programming fundamentals",
     deadline: "Not applicable — demonstration",
-    description: "An educational example of a software internship listing. A real listing would describe the role, responsibilities, eligibility, and official application process here.",
+    description:
+      "An educational example of a software internship listing. A real listing would describe the role, responsibilities, eligibility, and official application process here.",
     skills: ["Programming fundamentals", "Problem solving"],
     status: "sample",
     demonstration: true,
@@ -49,7 +50,8 @@ export const demonstrationOpportunities: readonly DemonstrationOpportunity[] = [
     location: "Location not specified",
     eligibility: "Illustrative: graduating students",
     deadline: "Not applicable — demonstration",
-    description: "An educational example of a graduate role. No employer, salary, selection process, or application link is being represented as real.",
+    description:
+      "An educational example of a graduate role. No employer, salary, selection process, or application link is being represented as real.",
     skills: ["Programming", "Communication"],
     status: "sample",
     demonstration: true,
@@ -62,7 +64,8 @@ export const demonstrationOpportunities: readonly DemonstrationOpportunity[] = [
     location: "Online",
     eligibility: "Illustrative: open to students",
     deadline: "Not applicable — demonstration",
-    description: "An educational example of a career workshop listing, not a scheduled event. Verified organizers and event details will be supplied before any real event is published.",
+    description:
+      "An educational example of a career workshop listing, not a scheduled event. Verified organizers and event details will be supplied before any real event is published.",
     skills: ["Resume preparation", "Interview preparation"],
     status: "sample",
     demonstration: true,

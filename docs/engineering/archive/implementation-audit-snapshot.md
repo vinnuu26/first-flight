@@ -41,4 +41,3 @@ This is the initial product implementation snapshot from before the subsequent f
 - Keep generated files (especially `src/routeTree.gen.ts`) under their generator, keep secrets out of source, and preserve the URL search and demonstration fixture boundaries.
 - Main risks are absent backend/auth and real institutional source data, plus unavailable local build tools. Never infer current eligibility or partnerships from past/demo records; preserve unknown metrics as unknown.
 - Phase 1 will selectively adapt the nested identity reference into the active root. UI/browser checks and command-based validation remain constrained until the local toolchain is available.
-

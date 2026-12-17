@@ -1,31 +1,15 @@
 # Contributing
 
-## Toolchain
+Use Node.js and npm from the repository root. Install the locked dependency graph with `npm ci`.
 
-Use Bun from the repository root; `bun.lock` is the authoritative lockfile.
+Before opening a change, run:
 
 ```sh
-bun install --frozen-lockfile
-bun run lint
-bun run typecheck
-bun run format:check
-bun run test
-bun run build
+npm run typecheck
+npm run lint
+npm run format:check
+npm run test
+npm run build
 ```
 
-`npm run format` writes changes. Review its diff before committing. Do not edit the generated route tree. Preserve unrelated user work.
-
-## Code boundaries
-
-- Route files compose pages and validate URL search input; let the TanStack plugin generate `src/routeTree.gen.ts`.
-- Keep domain rules pure and typed in `src/lib/`; add focused tests beside them.
-- Keep generic shadcn primitives separate from Firstlight-specific components.
-- Use only approved source data. Keep fictional examples labelled `sample`; do not add production-like local persistence or fake authentication.
-- Keep private values in the approved secrets manager. Do not add a provider-specific environment contract before the provider is selected.
-
-## Review and Git
-
-- Run relevant checks and `git diff --check`; report any toolchain limitation accurately.
-- Stage only files in the focused change. Preserve unrelated and untracked user work.
-- Do not rewrite published history. Avoid force pushes, rebases, amended commits, squashes, resets, or cleaning the worktree.
-- Keep the main branch in a buildable state and use focused commits.
+File route modules live in `src/routes/`. The TanStack Vite plugin regenerates `src/routeTree.gen.ts`; do not hand-edit that generated file. Keep search state validated in URL parameters, and keep appearance preferences as the only browser-persisted data. Opportunity fixtures are demonstrations, not verified records. Database schemas and private data workflows require an approved backend owner and provider process.

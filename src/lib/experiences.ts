@@ -1,7 +1,17 @@
 import type { ExperienceCategory, ModerationStatus } from "@/lib/domain";
 import { academicYearSchema } from "@/lib/validation";
 
-export const experienceCategories = ["aptitude", "coding", "data_structures", "core_subject", "project", "system_design", "behavioral", "hr", "other"] as const satisfies readonly ExperienceCategory[];
+export const experienceCategories = [
+  "aptitude",
+  "coding",
+  "data_structures",
+  "core_subject",
+  "project",
+  "system_design",
+  "behavioral",
+  "hr",
+  "other",
+] as const satisfies readonly ExperienceCategory[];
 export const experienceDifficulties = ["easy", "medium", "hard", "unknown"] as const;
 
 export interface ExperienceSearch {
@@ -39,21 +49,30 @@ export function validateExperienceSearch(input: Record<string, unknown>): Experi
   if (typeof company === "string" && company.trim()) search.company = company.trim().slice(0, 120);
   if (typeof role === "string" && role.trim()) search.role = role.trim().slice(0, 120);
   if (typeof year === "string" && academicYearSchema.safeParse(year).success) search.year = year;
-  if (typeof category === "string" && experienceCategories.some((value) => value === category)) search.category = category;
-  if (typeof difficulty === "string" && experienceDifficulties.some((value) => value === difficulty)) search.difficulty = difficulty;
+  const validCategory = experienceCategories.find((value) => value === category);
+  const validDifficulty = experienceDifficulties.find((value) => value === difficulty);
+  if (validCategory) search.category = validCategory;
+  if (validDifficulty) search.difficulty = validDifficulty;
   if (typeof topic === "string" && topic.trim()) search.topic = topic.trim().slice(0, 120);
   return search;
 }
 
-export function filterApprovedExperiences(records: readonly PublicExperienceRecord[], search: ExperienceSearch): PublicExperienceRecord[] {
-  return records.filter((record) =>
-    record.moderation === "approved"
-    && (!search.company || record.company.toLocaleLowerCase().includes(search.company.toLocaleLowerCase()))
-    && (!search.role || record.role?.toLocaleLowerCase().includes(search.role.toLocaleLowerCase()))
-    && (!search.year || record.year === search.year)
-    && (!search.category || record.category === search.category)
-    && (!search.difficulty || record.difficulty === search.difficulty)
-    && (!search.topic || record.topic.toLocaleLowerCase().includes(search.topic.toLocaleLowerCase())),
+export function filterApprovedExperiences(
+  records: readonly PublicExperienceRecord[],
+  search: ExperienceSearch,
+): PublicExperienceRecord[] {
+  return records.filter(
+    (record) =>
+      record.moderation === "approved" &&
+      (!search.company ||
+        record.company.toLocaleLowerCase().includes(search.company.toLocaleLowerCase())) &&
+      (!search.role ||
+        record.role?.toLocaleLowerCase().includes(search.role.toLocaleLowerCase())) &&
+      (!search.year || record.year === search.year) &&
+      (!search.category || record.category === search.category) &&
+      (!search.difficulty || record.difficulty === search.difficulty) &&
+      (!search.topic ||
+        record.topic.toLocaleLowerCase().includes(search.topic.toLocaleLowerCase())),
   );
 }
 
