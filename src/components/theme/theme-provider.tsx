@@ -2,16 +2,28 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 type Theme = "light" | "dark";
 const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | null>(null);
-const storageKey = "campus-career-connect-theme";
+const storageKey = "firstlight-theme";
+const legacyStorageKey = "campus-career-connect-theme";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let initial: Theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    let initial: Theme = document.documentElement.classList.contains("dark")
+      ? "dark"
+      : window.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     try {
-      const stored = localStorage.getItem(storageKey);
+      let stored = localStorage.getItem(storageKey);
+      if (!stored) {
+        stored = localStorage.getItem(legacyStorageKey);
+        if (stored === "dark" || stored === "light") {
+          localStorage.setItem(storageKey, stored);
+          localStorage.removeItem(legacyStorageKey);
+        }
+      }
       if (stored === "light" || stored === "dark") initial = stored;
     } catch { /* Appearance still works if storage is unavailable. */ }
     setTheme(initial);

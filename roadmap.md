@@ -7,7 +7,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Repository audit, baseline, implementation map | Complete; validation tools unavailable |
-| 1 | Firstlight brand system and shared shell | In progress |
+| 1 | Firstlight brand system and shared shell | Implemented; lint/test/build and browser checks blocked by unavailable local toolchain |
 | 2 | Landing page, public information architecture and route shells | Pending |
 | 3 | Domain contracts, validation, sample fixtures and backend schema request | Pending |
 | 4 | Company directory and historical company intelligence | Pending; requires approved institutional records |
@@ -26,6 +26,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 - Root stack, routes, existing features, missing backend/auth, protected files, owner decisions, and risks are recorded in `IMPLEMENTATION_AUDIT.md`.
 - Baseline lint/test/build were attempted with `npm.cmd`; scripts could not locate `eslint`, `vitest`, and `vite` in the local install. PowerShell `npm` itself is blocked by execution policy. No baseline pass is claimed.
 - Root `AGENTS.md` rules apply. `.lovable/`, schema/migrations, secrets, and generated route files remain protected.
+- Phase 0 commit: `56713a0` (`docs: audit existing codebase and map Firstlight implementation`).
 
 ## Blockers and owner inputs
 
@@ -35,5 +36,5 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 
 ## Commit tracking
 
-Phase 0 commit: pending.
+Phase 0 commit: `56713a0`.
 Phase 1 commit: pending.

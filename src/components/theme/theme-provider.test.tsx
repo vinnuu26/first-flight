@@ -23,10 +23,17 @@ describe("Appearance", () => {
   });
 
   it("restores a saved appearance preference", () => {
-    localStorage.setItem("campus-career-connect-theme", "dark");
+    localStorage.setItem("firstlight-theme", "dark");
     render(<ThemeProvider><ThemeControl /></ThemeProvider>);
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     act(() => screen.getByRole("button").click());
-    expect(localStorage.getItem("campus-career-connect-theme")).toBe("light");
+    expect(localStorage.getItem("firstlight-theme")).toBe("light");
+  });
+
+  it("migrates the previous appearance preference", () => {
+    localStorage.setItem("campus-career-connect-theme", "dark");
+    render(<ThemeProvider><ThemeControl /></ThemeProvider>);
+    expect(localStorage.getItem("firstlight-theme")).toBe("dark");
+    expect(localStorage.getItem("campus-career-connect-theme")).toBeNull();
   });
 });

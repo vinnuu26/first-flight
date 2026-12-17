@@ -7,11 +7,11 @@ import { OpportunitySearch } from "@/components/opportunity-search";
 import { OpportunityCard } from "@/components/opportunity-card";
 import { demonstrationOpportunities, opportunityTypes } from "@/lib/opportunities";
 import { publicHead } from "@/lib/public-metadata";
-export const Route = createFileRoute("/")({ head: () => publicHead("Your Career. Your Opportunities. Your Future.", "Discover opportunities, build your skills, and prepare for your dream career — all in one place."), component: Index });
+export const Route = createFileRoute("/")({ head: () => publicHead("Know the process. Prepare with purpose.", "Institution-specific recruitment history, eligibility, and preparation for students."), component: Index });
 function Index() { return <>
   <section className="welcome public-welcome" aria-labelledby="welcome-title">
     <img className="welcome-image" src={campusImage.url} alt="An illustrative modern campus with leafy trees and a sunlit walkway" fetchPriority="high" />
-    <div className="shell-width welcome-content"><p className="welcome-eyebrow"><Sparkles size={14} />Campus Career Connect</p><h1 id="welcome-title" className="welcome-title">Your Career.<br />Your Opportunities.<br /><span>Your Future.</span></h1><p className="hero-description">Discover opportunities, build your skills, and prepare for your dream career — all in one place.</p><div className="hero-actions"><Button size="lg" asChild><Link to="/opportunities" search={{}}>Explore opportunities<ArrowRight /></Link></Button><AccountIntroduction /></div></div>
+    <div className="shell-width welcome-content"><p className="welcome-eyebrow"><Sparkles size={14} />Firstlight</p><h1 id="welcome-title" className="welcome-title">Know the process.<br /><span>Prepare with purpose.</span></h1><p className="hero-description">Understand campus recruitment through institution-specific history, eligibility, selection stages, and preparation.</p><div className="hero-actions"><Button size="lg" asChild><Link to="/companies">Explore company history<ArrowRight /></Link></Button><AccountIntroduction /></div></div>
     <span className="image-caption">Illustrative campus image</span>
   </section>
   <section className="search-band"><div className="shell-width"><OpportunitySearch /><p className="popular-searches">Popular directions: <Link to="/opportunities" search={{ type: "Internships" }}>Internships</Link><span>·</span><Link to="/opportunities" search={{ q: "software" }}>Software development</Link><span>·</span><Link to="/opportunities" search={{ location: "Remote" }}>Remote</Link></p></div></section>

@@ -1,5 +1,7 @@
+import { BRAND } from "@/lib/brand";
+
 export function publicHead(title: string, description: string) {
-  const fullTitle = `${title} | Campus Career Connect`;
+  const fullTitle = `${title} | ${BRAND.name}`;
   return { meta: [
     { title: fullTitle },
     { name: "description", content: description },

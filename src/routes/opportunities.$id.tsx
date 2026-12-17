@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { demonstrationOpportunities } from "@/lib/opportunities";
 import { publicHead } from "@/lib/public-metadata";
 export const Route = createFileRoute("/opportunities/$id")({
-  head: ({ params }) => { const item = demonstrationOpportunities.find(item => item.id === params.id); return publicHead(item ? `${item.title} — Demonstration` : "Opportunity unavailable", item ? `Educational sample of ${item.title}. Not a real vacancy; no applications are accepted.` : "This opportunity is not available on Campus Career Connect."); }, component: OpportunityDetails,
+  head: ({ params }) => { const item = demonstrationOpportunities.find(item => item.id === params.id); return publicHead(item ? `${item.title} — Demonstration` : "Opportunity unavailable", item ? `Educational sample of ${item.title}. Not a real vacancy; no applications are accepted.` : "This opportunity is not available on Firstlight."); }, component: OpportunityDetails,
 });
 function OpportunityDetails() {
   const { id } = Route.useParams();
