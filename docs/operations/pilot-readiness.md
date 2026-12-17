@@ -31,7 +31,7 @@
 1. Restore/install dependencies in the active root and pass lint, tests, and build.
 2. Let the TanStack plugin regenerate `src/routeTree.gen.ts`, then smoke-test all routes.
 3. Check 390px, 768px, and 1440px in light and dark, including keyboard/focus/reduced motion, screen-reader labels, and console errors.
-4. Select and configure an approved backend/auth provider and implement the requested schema/policies through Lovable. Provision role-specific test accounts and verify cross-role/private-data restrictions.
+4. Select and configure an approved backend/auth provider, implement its schema/policies, provision role-specific test accounts, and verify cross-role/private-data restrictions.
 5. Obtain the institution identity, approved historical records and evidence, privacy/retention rules, cohort suppression threshold, public contact email, recruiter verification policy, and moderator process.
 6. Load records only after source review; run student, contributor, recruiter, and admin journeys with approved test data.
 

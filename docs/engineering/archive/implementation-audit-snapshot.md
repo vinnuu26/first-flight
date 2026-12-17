@@ -25,7 +25,7 @@ This is the initial product implementation snapshot from before the subsequent f
 
 ## Backend, auth, and data
 
-- No root `supabase/`, `drizzle/`, migration, auth, API, environment example, or database schema files were found. `.lovable/` exists and is managed; do not edit it. The repository `AGENTS.md` prohibits direct schema/migration edits.
+- No root `supabase/`, `drizzle/`, migration, auth, API, environment example, or database schema files were found at that historical checkpoint. The former managed project metadata and platform integration have since been removed.
 - No configured auth provider, production persistence, or backend credentials were found in the checked-in root. Authentication, student records, private files, moderation, and institutional records remain blocked on approved backend setup.
 - Do not use local storage for records. Keep the public app read-only and label demonstration content.
 - Owner/institution decisions include institution identity and domain, approved historical data sources and publishable fields, admin provisioning, backend/auth provider, privacy and retention policies, contribution attribution policy, recruiter verification, approved support email, compensation policy, and small-cohort reporting thresholds.
@@ -38,7 +38,7 @@ This is the initial product implementation snapshot from before the subsequent f
 
 ## Protected files and implementation risks
 
-- Do not edit `supabase/`, `drizzle/`, `.lovable/`, generated files (especially `src/routeTree.gen.ts`), or secrets. Keep the existing URL search validation contract and demonstration fixtures separate from UI.
+- Keep generated files (especially `src/routeTree.gen.ts`) under their generator, keep secrets out of source, and preserve the URL search and demonstration fixture boundaries.
 - Main risks are absent backend/auth and real institutional source data, plus unavailable local build tools. Never infer current eligibility or partnerships from past/demo records; preserve unknown metrics as unknown.
 - Phase 1 will selectively adapt the nested identity reference into the active root. UI/browser checks and command-based validation remain constrained until the local toolchain is available.
 

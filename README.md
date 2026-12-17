@@ -25,7 +25,7 @@ Run checks with `bun run lint`, `bun run typecheck`, `bun run format:check`, `bu
 
 ## Trust boundaries
 
-Opportunity examples in `src/lib/sample-data/` are fictional demonstrations. Never present them as verified records or publish real institutional data without source review. Unknown metrics stay unknown. Browser storage is limited to appearance preference; do not store student or placement records locally. Schema changes belong in Lovable; generated `src/routeTree.gen.ts`, managed `.lovable/` files, and secrets are protected.
+Opportunity examples in `src/lib/sample-data/` are fictional demonstrations. Never present them as verified records or publish real institutional data without source review. Unknown metrics stay unknown. Browser storage is limited to appearance preference; do not store student or placement records locally. Schema changes require an approved backend owner and process. The generated `src/routeTree.gen.ts` and secrets are protected.
 
 ## Engineering docs
 

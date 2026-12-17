@@ -68,7 +68,7 @@ The nested copy also contains tracked `.lovable/project.json`, `.lovable/reviews
 
 ## Phase 2 disposition
 
-The active root contains no unimplemented AI product claims or integrations to remove. No AI-related package, client, route, prompt, feature card, or environment variable was found. Lovable gateway instructions and Bun's package-name allowlist remain as managed platform configuration. The nested reference includes unapproved feature ideas, but the tree is preserved under the nested Lovable metadata blocker; it is not treated as part of the active app. No feature/source changes were warranted in this phase.
+The active root contains no unimplemented AI product claims or integrations to remove. No AI-related package, client, route, prompt, feature card, or environment variable was found. The stale nested copy had unapproved feature ideas; it was removed in standalone cleanup step 2.
 
 ## Standalone cleanup step 2 — duplicate-tree comparison and disposition
 
@@ -85,7 +85,13 @@ Immediately before removal, the nested tree had 123 tracked files: 62 were ident
 | `src/routes/login.tsx`, `register.tsx` | Placeholder account forms without a backend | Not ported: would undermine the root's explicit unavailable-auth boundary |
 | `src/routes/interview-prep.tsx` | Older standalone prep screen | Not ported: root `src/routes/preparation.tsx` already has validated filters and evidence-based empty state |
 
-The nested app has now been removed. Its stale AI-related copy, duplicate lockfiles, app code, managed project metadata, steering, and install artifacts are no longer in the repository. No unrelated root implementation was overwritten.
+The nested app has now been removed. Its stale AI-related copy, duplicate lockfiles, app code, metadata, steering, and install artifacts are no longer in the repository. No unrelated root implementation was overwritten.
+
+## Standalone cleanup step 3 — platform integration removal
+
+The user explicitly authorized removing the root's managed project metadata and platform hooks. This step removes root `.lovable/` metadata, the Lovable error telemetry module/call, the Lovable instruction block from root `AGENTS.md`, and platform-specific guidance from current setup/backend docs. The official build wrapper and its package dependency remain temporarily until standalone Vite configuration is committed in step 4; no commit is made with the wrapper removed but its replacement absent.
+
+The production build still passed at this checkpoint with the old wrapper, confirming the telemetry removal did not break compilation. Its output still selected Nitro's Cloudflare module preset and warned that `vite-tsconfig-paths` is redundant; those platform/plugin paths are removed in step 4.
 
 ## Phase 5 deletion report
 

@@ -1,6 +1,6 @@
 # Owner decisions required before pilot
 
-The product remains read-only until these institution and platform choices are made. Schema and Lovable-managed integration work must follow the root `AGENTS.md` workflow.
+The product remains read-only until these institution and platform choices are made.
 
 ## Platform and access
 

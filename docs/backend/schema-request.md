@@ -1,10 +1,10 @@
 # Firstlight backend schema request
 
-**Status:** Owner/Lovable action required. This document describes a logical schema request only; no migration or schema file has been changed. The active repository has no configured database/auth provider, and the root [`AGENTS.md`](../../AGENTS.md) reserves schema changes for Lovable.
+**Status:** Owner action required. This document describes a logical schema request only; no migration or schema file has been changed. The active repository has no configured database/auth provider. An approved backend owner must implement schema and policy changes through the selected provider's supported workflow.
 
 ## Required platform choices and decisions
 
-Before provisioning, confirm the institution identity/domain, authentication provider, user role provisioning process, allowed historical data sources/fields, privacy/retention policy, contribution attribution policy, recruiter verification process, and minimum aggregate cohort size. Enable the provider through the approved Lovable workflow. Keep private operations server-side.
+Before provisioning, confirm the institution identity/domain, authentication provider, user role provisioning process, allowed historical data sources/fields, privacy/retention policy, contribution attribution policy, recruiter verification process, and minimum aggregate cohort size. Keep private operations server-side and privileged credentials out of browser code.
 
 ## Tables and relationships
 

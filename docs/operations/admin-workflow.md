@@ -7,7 +7,7 @@
 - Configure the institution and provision placement-admin membership through an owner-controlled process. Never infer a role from a client field or public email domain.
 - Supply approved evidence sources and policy for companies, academic-year drives, roles, eligibility, stages, outcomes, opportunities, recruiter identity, and experience moderation.
 - Confirm allowed reviewer roles, two-person review needs (if any), rejection/request-changes feedback, retention/deletion, source evidence storage, and who can publish or archive a verified record.
-- Enable the server-side data layer and policies in the approved Lovable workflow. See the [backend schema request](../backend/schema-request.md); do not hand-edit protected schema/migration files.
+- Select and configure the approved server-side data layer and policies. See the [backend schema request](../backend/schema-request.md) before implementing a provider.
 
 ## Admin capabilities required before this route can be enabled
 

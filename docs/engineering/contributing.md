@@ -13,7 +13,7 @@ bun run test
 bun run build
 ```
 
-`bun run format` writes changes. Review its diff before committing. Do not format or edit the generated route tree, `.lovable/` metadata, or schema/migration files. Preserve unrelated user work.
+`npm run format` writes changes. Review its diff before committing. Do not edit the generated route tree. Preserve unrelated user work.
 
 ## Code boundaries
 
@@ -28,4 +28,4 @@ bun run build
 - Run relevant checks and `git diff --check`; report any toolchain limitation accurately.
 - Stage only files in the focused change. Preserve unrelated and untracked user work.
 - Do not rewrite published history. Avoid force pushes, rebases, amended commits, squashes, resets, or cleaning the worktree.
-- Keep Lovable's connected branch buildable and use focused commits.
+- Keep the main branch in a buildable state and use focused commits.

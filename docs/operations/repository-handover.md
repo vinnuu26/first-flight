@@ -14,7 +14,7 @@
 ## Consolidation and cleanup disposition
 
 - The root is confirmed as the active runtime by Git root, root package/build configuration, router, and docs.
-- `pocket-glow-navigation-main/` remains in the repository. It contains its own tracked `.lovable/` project metadata/reviews and `.kiro/` steering, so deleting the tree would remove separately managed project content. Owner must disconnect/resolve that nested Lovable project or explicitly retain it before canonical one-app consolidation can finish.
+- `pocket-glow-navigation-main/` was removed after the user explicitly requested duplicate-tree removal. Its 123 tracked files were compared; no unique runtime behavior was ported. The per-group migration decisions are in the [repository audit](../engineering/repository-audit.md).
 - Root tracked Vite/Vitest cache and nested generated npm install log were removed. No product source, route, shared shadcn primitive, dependency, or image was removed without sufficient proof.
 - Root setup docs now agree with Bun. The nested project still has its own Bun and npm lockfiles because its disposition is unresolved.
 - Root has no CI workflow or deployment manifest. Deployment target is not confirmed by tracked configuration.
@@ -22,8 +22,8 @@
 ## Architecture and AI scope
 
 - Route pages depend on shared UI and pure domain helpers; domain helpers do not import routes or React. No speculative service layer or backend was added.
-- No unimplemented AI feature, model client, prompt, AI API, or AI dependency was found in the active root. Lovable's managed gateway instructions, TanStack/Vite integration, and error telemetry were retained as platform infrastructure.
-- The preserved nested reference still contains unapproved AI-related copy. It is not the active root app; remove or archive it only after its nested Lovable metadata is safely resolved.
+- No unimplemented AI feature, model client, prompt, AI API, or AI dependency was found in the active root. The nested reference and its stale AI-related copy have been removed.
+- Root Lovable project metadata, error telemetry, and platform instructions have been removed. The Vite build wrapper and dependency are scheduled for removal in cleanup step 4.
 - `src/lib/error-capture.ts` uses a process-global last-error shim for h3 SSR failures; concurrent failing requests may associate a log with the wrong error. `src/components/ui/chart.tsx` emits inline style text from chart config; validate config values before rendering untrusted chart data.
 
 ## Validation evidence
@@ -38,16 +38,15 @@
 
 - Browser storage contains only the theme preference. Sample opportunities remain isolated and application-ineligible; unknown eligibility/metrics stay unknown/null. Start server-function CSRF middleware remains present.
 - No environment file is tracked. A history scan for common OpenAI, GitHub, and AWS credential formats found no matching paths; this is not a proof for all possible secret formats. No secret values were printed.
-- `.lovable/`, `src/routeTree.gen.ts`, schema/migration paths, and secrets were not edited.
+- `.lovable/` and telemetry were removed in cleanup step 3. The generated `src/routeTree.gen.ts`, schema/migration paths, and secrets were not hand-edited.
 - The local, user-supplied untracked `FIRSTLIGHT_PRD.md` remains preserved and is not part of the cleanup commits.
 
 ## Owner actions before release
 
-1. Resolve the nested Lovable project metadata before deleting or consolidating the duplicate tree.
-2. Install Bun and run lint, typecheck, format check, tests, and a production build from a clean dependency install.
+1. Complete npm lockfile/package-manager consolidation, then run lint, typecheck, format check, tests, and a production build from a clean dependency install.
 3. Allow the TanStack plugin to regenerate the route tree, then smoke-test every current route.
 4. Perform browser checks at 390px, 768px, and 1440px in light/dark mode; check keyboard/focus, reduced motion, accessibility labels, overflow, and console errors.
-5. Select the approved backend/auth provider; request schema and policies through Lovable; provision test roles and verify cross-role/private-data restrictions.
+5. Select the approved backend/auth provider, implement schema and policies through the selected provider's supported workflow, provision test roles, and verify cross-role/private-data restrictions.
 6. Approve institution identity/data sources, privacy and retention, cohort suppression, contribution/recruiter policies, and public contact details. The [owner checklist](owner-decisions.md) and [pilot readiness](pilot-readiness.md) track these gates.
 
 ## Cleanup commits

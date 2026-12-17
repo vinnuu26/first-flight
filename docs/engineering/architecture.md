@@ -1,6 +1,6 @@
 # Firstlight architecture
 
-This describes the active repository root. The nested `pocket-glow-navigation-main/` tree is a separately managed reference copy and is not part of this runtime; see [repository audit](repository-audit.md).
+This describes the active repository root. The former nested reference application has been removed; see the [repository audit](repository-audit.md) for its file-by-file disposition.
 
 ## Runtime and module direction
 
@@ -38,7 +38,7 @@ Import direction is from routes/components toward domain helpers. Domain helpers
 
 `src/lib/error-capture.ts` is imported only by the server entry. It wraps process-level `console.error` and records the last captured error briefly because the current h3 response omits the original error. This is a compatibility shim, not product behavior. The single process-global capture can associate the wrong error with a concurrent failing request; replacing it requires a request-scoped hook supported by the installed Start/h3 versions and a regression test for concurrent SSR failures. No change is made until those framework behaviors can be verified.
 
-`src/lib/lovable-error-reporting.ts` handles Lovable error telemetry in the root route and is not a model client. Keep the Lovable TanStack/Vite plugin and CSRF middleware; no backend/auth integration is currently active.
+CSRF middleware protects Start server functions. No backend/auth integration is currently active.
 
 ## Change rules
 
