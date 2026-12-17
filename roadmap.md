@@ -77,3 +77,9 @@ Phase 12 commit: `424839c`.
 | 7 | Security, privacy and data-trust boundary review | Source review complete; theme-only browser storage, sample/verified guards, unknown-safe metrics, and CSRF integration retained. Backend access-control validation remains blocked; chart-style and error-capture follow-ups are documented |
 | 8 | Test coverage and CI/release verification | Partial: route matching tests cover routes currently in generated tree. Build, typecheck, lint, tests, formatter, and all newer route smoke tests are blocked by missing Bun/dependencies; regenerate route tree before release. No CI provider configured |
 | 9 | Final repository hygiene and handover | Handover added at `docs/operations/repository-handover.md`. Final state remains partial: nested managed app and stale generated route tree prevent one-app/buildable acceptance; local PRD remains untracked user work |
+
+## Standalone repository cleanup
+
+| Step | Scope | Status |
+|---|---|---|
+| 1 | Live Git audit and preservation baseline | Complete for HEAD `52e5bf2`; current user route-tree/npm-lock changes and local PRD are recorded in the re-audit section and preserved |

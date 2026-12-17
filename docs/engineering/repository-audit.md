@@ -3,6 +3,16 @@
 **Audit date:** 2026-12-17  
 **Scope:** Live checkout at the Git root; no source files changed during Phase 0.
 
+## Re-audit before standalone build cleanup
+
+- Branch/HEAD at this task's baseline: `main` at `52e5bf2`, tracking `origin/main`; remote remains `https://github.com/vinnuu26/first-flight.git`.
+- Initial status for this task: user changes `M src/routeTree.gen.ts`, `?? package-lock.json`, and the previously protected `?? FIRSTLIGHT_PRD.md`. The route tree already contains the newer route modules and appears regenerated. These changes were inspected and preserved; the PRD remains untracked.
+- Node `v24.14.0`, npm `11.9.0`, and root `node_modules/.bin` executables are now available; Bun remains unavailable. The root npm lock was supplied untracked and is the usable lockfile for this checkout. The standalone cleanup will adopt npm and preserve that lock in the requested repo cleanup.
+- Baseline `npm.cmd run lint` failed with 5,490 findings, overwhelmingly Prettier CRLF complaints because the config used Prettier's default LF. `npm.cmd run typecheck` failed on the company-directory helper/type import, broad Zod validator narrowing, missing archived opportunity lifecycle status, one unused route import, and exact optional search parameters.
+- Baseline `npm.cmd run test` ran 38 tests: 37 passed and the company directory filter test failed because the helper references an undefined `record` variable.
+- Baseline `npm.cmd run format:check` failed on 116 files. `npm.cmd run build` passed under the Lovable wrapper, but emitted a Vite tsconfig-paths warning and generated Nitro/Cloudflare-specific output. This does not verify the requested standalone configuration.
+- The user-generated route tree is not staged or overwritten. It registers the newer route sources. Browser QA and route-by-route checks remain to be performed after replacing the wrapper.
+
 ## Baseline and preservation
 
 - `git rev-parse --show-toplevel`: `C:/FIRST FLIGHT/CAMPUS-CAREER-CONNECT-`.
