@@ -61,6 +61,8 @@ These pages do not create fake sessions or accept unsaved submissions.
 
 ## Architecture and trust boundaries
 
+See [the architecture guide](docs/engineering/architecture.md) for module direction and the server error-handling boundary.
+
 - `src/routes/` contains leaf route screens; `src/routes/__root.tsx` owns the shared shell, theme, metadata, and error boundary.
 - `src/styles.css` defines the shared OKLCH roles, typography, responsive shell, reduced-motion behavior, and focus styling.
 - `src/components/ui/` contains shadcn/Radix primitives.
