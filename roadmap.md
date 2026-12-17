@@ -17,7 +17,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 | 8 | Verified opportunities and recruiter review | Lifecycle, expiry, and application guards implemented; recruiter/admin review and live listings blocked until backend is configured |
 | 9 | Authentication and student profiles | Blocked; provider, institution policies, and test accounts required (`AUTH_SETUP_BLOCKER.md`) |
 | 10 | Admin verification, moderation, and audit trail | Blocked; backend, admin provisioning, evidence policy, and server-side authorization required (`ADMIN_WORKFLOW_BLOCKER.md`) |
-| 11 | Integration, accessibility, security, and release QA | Pending; browser automation and local toolchain availability to be checked |
+| 11 | Integration, accessibility, security, and release QA | Blocked; lint/test/build tools and browser are unavailable (`QA_STATUS.md`) |
 | 12 | Setup, operations, and pilot handover documentation | Pending |
 
 ## Phase 0 record
@@ -37,6 +37,7 @@ Source of truth: `FIRSTLIGHT_PRD.md`. Live accounts and institutional data requi
 - Phase 7 commit: `9907c9f` (`chore(preparation): add read-only experience filters and document backend blocker`).
 - Phase 8 commit: `c373f5e` (`chore(opportunities): guard publication and application access`).
 - Phase 9 commit: `e695f1a` (`chore(auth): document backend setup blocker for Firstlight authentication`).
+- Phase 10 commit: `3565ec7` (`chore(admin): document verification and moderation backend blocker`).
 
 ## Blockers and owner inputs
 
@@ -56,4 +57,5 @@ Phase 6 commit: `8d04fb6`.
 Phase 7 commit: `9907c9f`.
 Phase 8 commit: `c373f5e`.
 Phase 9 commit: `e695f1a`.
-Phase 10 commit: pending.
+Phase 10 commit: `3565ec7`.
+Phase 11 commit: pending.
